@@ -1,7 +1,13 @@
 ---
-// Hidden SVG displacement filter, referenced by .glass::before via
+// Hidden SVG displacement filter, referenced by every .glass panel via
 // backdrop-filter: url(#liquid-glass) — only applied where @supports
-// positively detects it (see src/styles/glass.css).
+// positively detects it (see src/styles/glass.css). A per-element version
+// driven by a canvas-generated, edge-concentrated displacement map (closer
+// to real Apple "liquid glass" lensing) was tried and measured: even scoped
+// to a single 34px button, feImage decode inside backdrop-filter pushed
+// Lighthouse's Total Blocking Time from ~110ms to ~4400ms under default
+// (throttled) conditions — not viable, reverted. This shared feTurbulence
+// filter is the one actually shipping.
 ---
 
 <svg style="display:none" aria-hidden="true">

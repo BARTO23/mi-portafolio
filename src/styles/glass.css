@@ -19,6 +19,36 @@
     0 4px 16px -6px var(--glass-elevation),
     inset 0 1px 0 0 var(--glass-shadow-top),
     inset 0 -1px 1px 0 var(--glass-shadow-bottom);
+  /* --bf lives on the real element, not ::before: a pseudo-element's own
+     declaration for a custom property always wins over an inherited value
+     regardless of specificity, so any future per-instance override set via
+     inline style on a .glass element (e.g. from JS) would otherwise never
+     be able to beat a same-property rule written directly against ::before. */
+  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* layer 5: progressive displacement — positive support detection only */
+@supports (backdrop-filter: blur(1px) url(#a)) or (-webkit-backdrop-filter: blur(1px) url(#a)) {
+  .glass {
+    --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#liquid-glass);
+  }
+}
+
+/* ---------- battery saver (glass-adaptive.ts) ----------
+   navigator.getBattery() dropping --glass-blur/--glass-saturate on :root is
+   cheap; the SVG displacement re-blur is the expensive part, so drop it
+   outright here rather than just shrinking its radius. */
+:root.battery-saver .glass {
+  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
+   Translucency is inherently a contrast trade-off. Rather than tune alpha
+   per-token, fall back toward the opaque card surface and a real border. */
+:root.high-contrast .glass {
+  background: color-mix(in oklch, var(--glass-tint) 10%, var(--bg-card) 92%);
+  border: 1px solid var(--border);
+  --bf: blur(var(--glass-blur)) saturate(140%);
 }
 
 /* layer 1: refraction
@@ -34,35 +64,8 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: var(--bf);
   -webkit-backdrop-filter: var(--bf);
-}
-
-/* layer 5: progressive displacement — positive support detection only */
-@supports (backdrop-filter: blur(1px) url(#a)) or (-webkit-backdrop-filter: blur(1px) url(#a)) {
-  .glass::before {
-    --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#liquid-glass);
-  }
-}
-
-/* ---------- battery saver (glass-adaptive.ts) ----------
-   navigator.getBattery() dropping --glass-blur/--glass-saturate on :root is
-   cheap; the SVG displacement re-blur is the expensive part, so drop it
-   outright here rather than just shrinking its radius. */
-:root.battery-saver .glass::before {
-  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-}
-
-/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
-   Translucency is inherently a contrast trade-off. Rather than tune alpha
-   per-token, fall back toward the opaque card surface and a real border. */
-:root.high-contrast .glass {
-  background: color-mix(in oklch, var(--glass-tint) 10%, var(--bg-card) 92%);
-  border: 1px solid var(--border);
-}
-:root.high-contrast .glass::before {
-  --bf: blur(var(--glass-blur)) saturate(140%);
 }
 
 /* layer 2: specular highlight border (static gradient + pointer-follow radial) */
