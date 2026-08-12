@@ -23,14 +23,14 @@
     "ctaLinkedin": "LinkedIn"
   },
   "projects": {
-    "num": "01",
+    "num": "02",
     "title": "Proyectos",
     "sub": "Cosas que construí por iniciativa propia, no porque me las pidieran.",
     "linkText": "Ver repositorio →",
     "viewDetail": "Ver detalle →"
   },
   "experience": {
-    "num": "02",
+    "num": "01",
     "title": "Experiencia"
   },
   "stack": {

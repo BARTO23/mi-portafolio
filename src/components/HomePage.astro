@@ -45,6 +45,14 @@ const altHref = lang === 'es' ? '/en' : '/es';
     <div class="wrap">
       <Hero lang={lang} />
 
+      <section id="experiencia" aria-labelledby="experiencia-title">
+        <div class="sec-head">
+          <span class="sec-num">{t.experience.num}</span>
+          <h2 id="experiencia-title">{t.experience.title}</h2>
+        </div>
+        <Timeline items={experience} lang={lang} />
+      </section>
+
       <section id="proyectos" aria-labelledby="proyectos-title">
         <div class="sec-head">
           <span class="sec-num">{t.projects.num}</span>
@@ -54,14 +62,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
         <div class="grid">
           {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
         </div>
-      </section>
-
-      <section id="experiencia" aria-labelledby="experiencia-title">
-        <div class="sec-head">
-          <span class="sec-num">{t.experience.num}</span>
-          <h2 id="experiencia-title">{t.experience.title}</h2>
-        </div>
-        <Timeline items={experience} lang={lang} />
       </section>
 
       <section id="stack" aria-labelledby="stack-title">

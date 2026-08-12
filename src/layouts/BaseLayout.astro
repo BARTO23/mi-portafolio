@@ -27,6 +27,18 @@ const { lang } = Astro.props;
       })();
     </script>
     <ClientRouter />
+    <!--
+      Lightning CSS (used internally by @tailwindcss/vite) rewrites
+      `backdrop-filter` into `-webkit-backdrop-filter` only, silently
+      dropping the standard property Chrome/Firefox actually read — even
+      when indirected through a custom property. is:inline skips Vite's CSS
+      pipeline entirely, so this survives untouched. See src/styles/glass.css.
+    -->
+    <style is:inline>
+      .glass::before {
+        backdrop-filter: var(--bf);
+      }
+    </style>
     <slot name="head" />
   </head>
   <body>
