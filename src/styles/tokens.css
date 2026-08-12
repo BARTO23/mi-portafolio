@@ -39,6 +39,9 @@
   --glass-shadow-top: oklch(100% 0 0 / 0.5);
   --glass-shadow-bottom: oklch(0% 0 0 / 0.08);
   --glass-elevation: oklch(35% 0.03 270 / 0.16);
+  /* overridden at runtime by glass-adaptive.ts in battery-saver mode */
+  --glass-blur: 24px;
+  --glass-saturate: 220%;
 
   --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
   --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
