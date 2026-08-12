@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = getUI(lang);
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <p>{t.footer} <span class="heart">·</span> © {year} Juan Pablo Tobar</p>
+</footer>
+
+<style>
+  footer {
+    padding: 34px 0 50px;
+    text-align: center;
+  }
+  footer p {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  footer .heart {
+    color: var(--spark);
+  }
+</style>

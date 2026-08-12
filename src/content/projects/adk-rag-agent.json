@@ -1,0 +1,15 @@
+{
+  "title": "adk-rag-agent",
+  "slug": "adk-rag-agent",
+  "order": 1,
+  "badge": {
+    "es": "IA generativa",
+    "en": "Generative AI"
+  },
+  "description": {
+    "es": "Agente RAG construido con Google ADK y Vertex AI. Le da voz a Google Drive: permite hacer preguntas en lenguaje natural sobre documentos y recibir respuestas con contexto real, en vez de abrir archivo por archivo.",
+    "en": "RAG agent built with Google ADK and Vertex AI. Gives Google Drive a voice: lets you ask natural-language questions about documents and get answers with real context, instead of opening file after file."
+  },
+  "tags": ["Python", "Vertex AI", "Google ADK", "GCS"],
+  "repoUrl": "https://github.com/BARTO23/adk-rag-agent"
+}

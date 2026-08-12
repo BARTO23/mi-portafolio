@@ -1,0 +1,82 @@
+---
+interface Props {
+  labelLight: string;
+  labelDark: string;
+}
+const { labelLight, labelDark } = Astro.props;
+---
+
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  type="button"
+  aria-label={labelDark}
+  data-label-light={labelLight}
+  data-label-dark={labelDark}
+>
+  <span class="theme-toggle-icon" aria-hidden="true">
+    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .theme-toggle:hover {
+    color: var(--text);
+    border-color: var(--text-dim);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--glass);
+    outline-offset: 3px;
+  }
+  .theme-toggle-icon {
+    display: grid;
+    place-items: center;
+  }
+  .icon-moon {
+    display: none;
+  }
+  :root[data-theme='dark'] .icon-sun,
+  :root:not([data-theme='light']) :is(.icon-sun) {
+    display: none;
+  }
+  :root[data-theme='dark'] .icon-moon {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .icon-sun {
+      display: none;
+    }
+    :root:not([data-theme='light']) .icon-moon {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const current =
+        root.getAttribute('data-theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  }
+</script>

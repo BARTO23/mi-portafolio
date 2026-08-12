@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from './Nav.astro';
+import Glass from './Glass.astro';
+import Footer from './Footer.astro';
+import Seo from './Seo.astro';
+import JsonLd from './JsonLd.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  project: CollectionEntry<'projects'>;
+}
+const { lang, project } = Astro.props;
+const t = getUI(lang);
+const { data } = project;
+
+const basePath = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/${data.slug}`;
+const altBasePath = lang === 'es' ? `/en/projects/${data.slug}` : `/es/proyectos/${data.slug}`;
+const homeHref = lang === 'es' ? '/es' : '/en';
+const title = `${data.title} — ${t.meta.titleHome}`;
+---
+
+<BaseLayout lang={lang}>
+  <Fragment slot="head">
+    <Seo lang={lang} title={title} description={data.description[lang]} path={basePath} altPath={altBasePath} />
+    <JsonLd lang={lang} path={basePath} title={title} description={data.description[lang]} projects={[project]} />
+  </Fragment>
+
+  <Nav lang={lang} altHref={altBasePath} />
+
+  <main>
+    <div class="wrap detail">
+      <a class="back" href={`${homeHref}#proyectos`}>{lang === 'es' ? '← Volver a proyectos' : '← Back to projects'}</a>
+
+      <Glass as="article" class="detail-panel">
+        <div class="card-top">
+          <span class="card-title">{data.title}</span>
+          <span class="card-badge">{data.badge[lang]}</span>
+        </div>
+        <p class="card-desc">{data.description[lang]}</p>
+        {data.result && <p class="card-result">{data.result[lang]}</p>}
+        <div class="tags">
+          {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+        {
+          data.repoUrl && (
+            <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
+              {t.projects.linkText}
+            </a>
+          )
+        }
+        {
+          data.demoUrl && (
+            <a class="card-link" href={data.demoUrl} target="_blank" rel="noopener">
+              {lang === 'es' ? 'Ver demo →' : 'View demo →'}
+            </a>
+          )
+        }
+      </Glass>
+    </div>
+    <Footer lang={lang} />
+  </main>
+</BaseLayout>
+
+<style>
+  .detail {
+    padding: 40px 0 20px;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--text);
+  }
+  .detail-panel {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text);
+  }
+  .card-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--spark);
+    background: var(--spark-soft);
+    border: 1px solid color-mix(in oklch, var(--spark) 30%, transparent);
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .card-result {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: color-mix(in oklch, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .card-link {
+    font-size: 14px;
+    color: var(--glass);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+</style>

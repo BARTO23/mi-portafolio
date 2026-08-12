@@ -1,0 +1,97 @@
+---
+import { person } from '../data/person';
+import type { Locale } from '../i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  lang: Locale;
+  path: string;
+  title: string;
+  description: string;
+  projects?: CollectionEntry<'projects'>[];
+  faq?: FaqItem[];
+}
+
+const { lang, path, title, description, projects, faq } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const url = `${site}${path}`;
+
+const personNode = {
+  '@type': 'Person',
+  name: person.name,
+  alternateName: person.alternateName,
+  email: `mailto:${person.email}`,
+  jobTitle: person.jobTitle[lang],
+  description: person.role[lang],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: person.location.city,
+    addressCountry: person.location.country,
+  },
+  knowsAbout: [...person.knowsAbout],
+  sameAs: [...person.sameAs],
+  worksFor: {
+    '@type': 'Organization',
+    name: person.worksFor.name,
+    url: person.worksFor.url,
+  },
+};
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${url}#profile`,
+    url,
+    name: title,
+    description,
+    inLanguage: lang,
+    mainEntity: personNode,
+  },
+];
+
+if (projects && projects.length > 0) {
+  graph.push({
+    '@type': 'ItemList',
+    '@id': `${url}#projects`,
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: p.data.title,
+        description: p.data.description[lang],
+        codeRepository: p.data.repoUrl,
+        programmingLanguage: p.data.tags[0],
+        keywords: p.data.tags.join(', '),
+      },
+    })),
+  });
+}
+
+if (faq && faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  });
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

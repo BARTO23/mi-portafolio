@@ -1,0 +1,94 @@
+/*
+  Design tokens, authored in OKLCH so theme derivation and the glass tint's
+  color-mix() stay perceptually uniform instead of desaturating at the
+  light/dark extremes the way RGB/HSL interpolation does.
+
+  Light is the default :root palette; dark overrides via prefers-color-scheme
+  and via [data-theme] for the manual toggle. This mirrors the original dark
+  palette's hue/character (navy bg, pastel-blue accent, coral accent, mint
+  green) rather than inventing a new identity.
+*/
+
+:root {
+  /* surfaces */
+  --bg: oklch(97% 0.005 265);
+  --bg-elevated: oklch(99% 0.003 265);
+  --bg-card: oklch(99% 0.003 265);
+  --border: oklch(90% 0.012 265);
+
+  /* text */
+  --text: oklch(22% 0.02 270);
+  --text-muted: oklch(46% 0.03 270);
+  --text-dim: oklch(52% 0.02 270);
+
+  /* accents */
+  --glass: oklch(54% 0.15 250);
+  --glass-soft: oklch(54% 0.15 250 / 0.10);
+  --spark: oklch(58% 0.17 40);
+  --spark-soft: oklch(58% 0.17 40 / 0.12);
+  --green: oklch(52% 0.13 145);
+
+  /* glass material */
+  --glass-tint: var(--glass);
+  --glass-surface: oklch(99% 0 0 / 0.55);
+  --glass-border-top: oklch(100% 0 0 / 0.55);
+  --glass-border-bottom: oklch(0% 0 0 / 0.06);
+  --glass-shadow-top: oklch(100% 0 0 / 0.5);
+  --glass-shadow-bottom: oklch(0% 0 0 / 0.08);
+
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --maxw: 880px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: oklch(16% 0.02 265);
+    --bg-elevated: oklch(19% 0.02 265);
+    --bg-card: oklch(21% 0.03 275);
+    --border: oklch(27% 0.03 275);
+
+    --text: oklch(92% 0.02 270);
+    --text-muted: oklch(58% 0.03 270);
+    --text-dim: oklch(62% 0.03 275);
+
+    --glass: oklch(82% 0.08 250);
+    --glass-soft: oklch(82% 0.08 250 / 0.10);
+    --spark: oklch(75% 0.14 40);
+    --spark-soft: oklch(75% 0.14 40 / 0.12);
+    --green: oklch(83% 0.12 145);
+
+    --glass-tint: var(--glass);
+    --glass-surface: oklch(30% 0.02 270 / 0.35);
+    --glass-border-top: oklch(100% 0 0 / 0.18);
+    --glass-border-bottom: oklch(0% 0 0 / 0.3);
+    --glass-shadow-top: oklch(100% 0 0 / 0.14);
+    --glass-shadow-bottom: oklch(0% 0 0 / 0.2);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: oklch(16% 0.02 265);
+  --bg-elevated: oklch(19% 0.02 265);
+  --bg-card: oklch(21% 0.03 275);
+  --border: oklch(27% 0.03 275);
+
+  --text: oklch(92% 0.02 270);
+  --text-muted: oklch(58% 0.03 270);
+  --text-dim: oklch(62% 0.03 275);
+
+  --glass: oklch(82% 0.08 250);
+  --glass-soft: oklch(82% 0.08 250 / 0.10);
+  --spark: oklch(75% 0.14 40);
+  --spark-soft: oklch(75% 0.14 40 / 0.12);
+  --green: oklch(83% 0.12 145);
+
+  --glass-tint: var(--glass);
+  --glass-surface: oklch(30% 0.02 270 / 0.35);
+  --glass-border-top: oklch(100% 0 0 / 0.18);
+  --glass-border-bottom: oklch(0% 0 0 / 0.3);
+  --glass-shadow-top: oklch(100% 0 0 / 0.14);
+  --glass-shadow-bottom: oklch(0% 0 0 / 0.2);
+}

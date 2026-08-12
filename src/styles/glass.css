@@ -1,0 +1,139 @@
+/*
+  Five-layer liquid glass material.
+  1. refraction   — backdrop-filter blur+saturate (always on)
+  5. displacement — SVG feDisplacementMap, layered on top only when the
+                     browser positively supports it (@supports, not a
+                     negative/fallback check) — see design.md decision.
+  2. specular      — pointer-following + static gradient border
+  3. depth shadow  — inset light-top / dark-bottom
+  4. adaptive tint — color-mix(in oklch, ...) so it never desaturates
+*/
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background: color-mix(in oklch, var(--glass-tint) 8%, var(--glass-surface));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-shadow-top),
+    inset 0 -1px 1px 0 var(--glass-shadow-bottom);
+}
+
+/* layer 1: refraction */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* layer 5: progressive displacement — positive support detection only */
+@supports (backdrop-filter: blur(1px) url(#a)) or (-webkit-backdrop-filter: blur(1px) url(#a)) {
+  .glass::before {
+    backdrop-filter: blur(20px) saturate(180%) url(#liquid-glass);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) url(#liquid-glass);
+  }
+}
+
+/* layer 2: specular highlight border (static gradient + pointer-follow radial) */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    radial-gradient(280px 280px at var(--mx, 25%) var(--my, 10%), var(--glass-border-top), transparent 60%),
+    linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--bg-card);
+  }
+}
+
+/* ---------- pointer-highlight opt-out ---------- */
+@media (pointer: coarse) {
+  .glass::after {
+    background: linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
+  }
+}
+
+/* ---------- scroll-driven entrance ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass::after {
+    background: linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
+  }
+}
+
+/* ---------- ambient background ---------- */
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(650px 500px at 12% 8%, color-mix(in oklch, var(--glass) 16%, transparent), transparent 60%),
+    radial-gradient(700px 550px at 88% 18%, color-mix(in oklch, var(--spark) 10%, transparent), transparent 60%),
+    radial-gradient(800px 650px at 50% 92%, color-mix(in oklch, var(--glass) 9%, transparent), transparent 60%);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-2%, 2%) scale(1.05);
+  }
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh {
+    animation: none;
+  }
+}

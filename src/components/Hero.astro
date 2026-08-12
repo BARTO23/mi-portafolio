@@ -1,0 +1,171 @@
+---
+import Glass from './Glass.astro';
+import type { Locale } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = getUI(lang);
+const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
+---
+
+<section class="hero" aria-label={t.hero.role}>
+  <Glass class="term">
+    <div class="term-bar"><span></span><span></span><span></span></div>
+    <div class="term-line"><span class="prompt">{promptUser}</span><span class="path">:~$</span> {t.hero.terminalCmd}</div>
+    <div class="term-line" id="typed-out" data-typed={t.hero.typed}></div>
+  </Glass>
+
+  <h1>{t.hero.name} <span class="accent">{t.hero.nameAccent}</span></h1>
+  <p class="role" set:html={t.hero.role} />
+  <p class="lede" set:html={t.hero.lede} />
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
+    <a class="btn btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
+  </div>
+</section>
+
+<script>
+  const el = document.getElementById('typed-out');
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el) {
+    const full = el.dataset.typed ?? '';
+    if (prefersReduced) {
+      el.textContent = full;
+    } else {
+      let i = 0;
+      const type = () => {
+        if (i <= full.length) {
+          el.innerHTML = full.slice(0, i) + '<span class="caret"></span>';
+          i++;
+          setTimeout(type, 26);
+        } else {
+          el.innerHTML = full + '<span class="caret"></span>';
+        }
+      };
+      setTimeout(type, 350);
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    padding: 88px 0 64px;
+  }
+  .term {
+    padding: 22px 26px 26px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .term-bar {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .term-bar span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .term-bar span:nth-child(1) {
+    background: #ff6159;
+  }
+  .term-bar span:nth-child(2) {
+    background: #ffbd2e;
+  }
+  .term-bar span:nth-child(3) {
+    background: #28c941;
+  }
+  .term-line {
+    color: var(--text-muted);
+  }
+  .term-line .prompt {
+    color: var(--green);
+  }
+  .term-line .path {
+    color: var(--glass);
+  }
+  :global(.caret) {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--glass);
+    vertical-align: -3px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 26px 0 10px;
+    color: var(--text);
+  }
+  h1 .accent {
+    color: var(--glass);
+  }
+  .role {
+    font-size: 17px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .lede {
+    max-width: 600px;
+    color: var(--text-muted);
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+  .lede :global(b) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    border: 1px solid var(--border);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--glass);
+    outline-offset: 3px;
+  }
+  .btn-primary {
+    background: var(--glass-soft);
+    color: var(--glass);
+    border-color: color-mix(in oklch, var(--glass) 35%, transparent);
+  }
+  .btn-primary:hover {
+    border-color: var(--glass);
+  }
+  .btn-ghost {
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--text-dim);
+  }
+</style>

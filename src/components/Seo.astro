@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  path: string; // e.g. "/es" or "/en/projects/adk-rag-agent" — no trailing slash, no origin
+  altPath: string; // the equivalent page in the other locale — segment names differ
+  // between locales (proyectos/projects), so this must be passed explicitly
+  // rather than derived by prefix substitution.
+  ogImagePath?: string; // defaults to /og/<path>.png
+}
+
+const { lang, title, description, path, altPath, ogImagePath } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = `${site}${path}`;
+const ogImage = `${site}${ogImagePath ?? `/og${path}.png`}`;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="es" href={`${site}${lang === 'es' ? path : altPath}`} />
+<link rel="alternate" hreflang="en" href={`${site}${lang === 'en' ? path : altPath}`} />
+<link rel="alternate" hreflang="x-default" href={`${site}${lang === 'es' ? path : altPath}`} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Juan Pablo Tobar" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />

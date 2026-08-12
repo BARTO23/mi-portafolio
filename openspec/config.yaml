@@ -1,13 +1,22 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Portafolio personal de Juan Pablo Tobar (barto), Ingeniero de Sistemas /
+  Data Engineer & Full Stack, Medellín, Colombia.
+  Tech stack: Astro 7 (output: static), TypeScript strict, Tailwind v4 vía
+  @tailwindcss/vite, zod para content collections, satori + @resvg/resvg-js
+  para OG images generadas en build.
+  Sitio bilingüe es/en con i18n nativo de Astro (prefixDefaultLocale: true).
+  Tema claro + oscuro con tokens OKLCH; paleta oscura original: bg #0d0e14,
+  acento azul #93c5ff (--glass), acento coral #ff8f6b (--spark), verde
+  #8ddb99. Tipografía JetBrains Mono + Inter, self-hosted vía @fontsource-variable.
+  Sistema de material "liquid glass" centralizado en un componente Glass.astro
+  (5 capas: refracción, specular highlight, sombra interna, tint adaptativo,
+  desplazamiento SVG con detección @supports positiva).
+  Prioridad de negocio: SEO técnico completo + señales GEO (llms.txt, FAQPage,
+  consistencia de entidad nombre/rol/ubicación) para que LLMs recomienden a
+  Juan al buscar ingeniero de sistemas / data engineer / full stack.
+  Convención de commits: conventional commits.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

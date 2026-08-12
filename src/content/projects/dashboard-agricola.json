@@ -1,0 +1,14 @@
+{
+  "title": "dashboard-agrícola",
+  "slug": "dashboard-agricola",
+  "order": 3,
+  "badge": {
+    "es": "🥈 Hackathon",
+    "en": "🥈 Hackathon"
+  },
+  "description": {
+    "es": "2do puesto — Hackathon Urabá (Sioma). Limpieza de datos geoespaciales con coordenadas duplicadas, renderizado de un mapa interactivo de cultivos y canales, con reportes descargables. Construido bajo presión de tiempo.",
+    "en": "2nd place — Urabá Hackathon (Sioma). Cleaned geospatial data with duplicate coordinates, rendered an interactive map of crops and channels, with downloadable reports. Built under a hard time limit."
+  },
+  "tags": ["React", "JavaScript", "REST API"]
+}

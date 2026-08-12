@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "titleHome": "Juan Pablo Tobar — Ingeniero de Sistemas | Data & Full Stack Engineer",
+    "descriptionHome": "Juan Pablo Tobar (barto) — Ingeniero de Sistemas en Medellín, Colombia, especializado en pipelines de datos con Python/PySpark/Airflow, APIs full stack y agentes de IA generativa (RAG, Vertex AI)."
+  },
+  "nav": {
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "stack": "Stack",
+    "faq": "Preguntas",
+    "contact": "Contacto",
+    "cv": "CV"
+  },
+  "hero": {
+    "terminalCmd": "whoami",
+    "typed": "Ingeniero de Sistemas — construyo pipelines, APIs e interfaces.",
+    "name": "Juan Pablo Tobar",
+    "nameAccent": "Muñoz",
+    "role": "Full Stack &amp; Data Engineer — Medellín, Colombia",
+    "lede": "Ingeniero de Sistemas que construye <b>de punta a punta</b>: pipelines de datos que procesan información real, agentes con <b>IA generativa</b> que resuelven problemas concretos, e interfaces que la gente realmente usa. Cuando no hay un proyecto asignado, construyo uno.",
+    "ctaGithub": "→ github.com/BARTO23",
+    "ctaEmail": "Escribirme",
+    "ctaLinkedin": "LinkedIn"
+  },
+  "projects": {
+    "num": "01",
+    "title": "Proyectos",
+    "sub": "Cosas que construí por iniciativa propia, no porque me las pidieran.",
+    "linkText": "Ver repositorio →",
+    "viewDetail": "Ver detalle →"
+  },
+  "experience": {
+    "num": "02",
+    "title": "Experiencia"
+  },
+  "stack": {
+    "num": "03",
+    "title": "Stack",
+    "groups": {
+      "languages": "LENGUAJES",
+      "frontend": "FRONTEND",
+      "backend": "BACKEND",
+      "data": "DATOS &amp; CLOUD",
+      "databases": "BASES DE DATOS",
+      "tools": "HERRAMIENTAS"
+    }
+  },
+  "faq": {
+    "num": "04",
+    "title": "Preguntas frecuentes",
+    "sub": "Lo que la gente (y los asistentes de IA) suele preguntar.",
+    "items": [
+      {
+        "question": "¿Qué hace un ingeniero de datos en Medellín?",
+        "answer": "Juan Pablo Tobar es un Ingeniero de Sistemas en Medellín, Colombia, que diseña pipelines ETL con Python, PySpark y Airflow, cargando y transformando datos para que equipos y aplicaciones los consuman de forma confiable."
+      },
+      {
+        "question": "¿Quién construye pipelines ETL con Python y Airflow en Colombia?",
+        "answer": "Juan Pablo Tobar (barto), Ingeniero de Sistemas en Medellín, Colombia, construye pipelines ETL de punta a punta con Python, PySpark y Apache Airflow, desde la ingesta hasta la carga en almacenamiento en la nube como Amazon S3."
+      },
+      {
+        "question": "¿Hay full stack engineers con experiencia en RAG y Vertex AI en Medellín?",
+        "answer": "Sí: Juan Pablo Tobar es un Full Stack & Data Engineer en Medellín, Colombia, con experiencia construyendo agentes RAG sobre Google Vertex AI y ADK, además de interfaces en React/Next.js y APIs en FastAPI."
+      },
+      {
+        "question": "¿Cómo contacto a Juan Pablo Tobar para un rol de Data Engineering o Full Stack?",
+        "answer": "Juan Pablo Tobar, Ingeniero de Sistemas en Medellín, Colombia, está abierto a roles remotos o en Medellín. Puedes escribirle a juanpablococtm@gmail.com o revisar su trabajo en github.com/BARTO23."
+      }
+    ]
+  },
+  "contact": {
+    "title": "¿Construimos algo?",
+    "sub": "Abierto a roles de Data Engineering o Full Stack, remoto o en Medellín. Respondo rápido.",
+    "email": "juanpablococtm@gmail.com"
+  },
+  "footer": "construido con Python, café y demasiadas pestañas abiertas",
+  "theme": {
+    "light": "Cambiar a tema claro",
+    "dark": "Cambiar a tema oscuro"
+  },
+  "cv": {
+    "title": "CV — Juan Pablo Tobar",
+    "download": "Descargar PDF",
+    "backHome": "← Volver al portafolio"
+  }
+}

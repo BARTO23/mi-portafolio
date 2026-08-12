@@ -1,0 +1,15 @@
+{
+  "title": "deteccion-roedores",
+  "slug": "deteccion-roedores",
+  "order": 5,
+  "badge": {
+    "es": "Visión por computadora",
+    "en": "Computer vision"
+  },
+  "description": {
+    "es": "Aplicación de escritorio para detección automatizada de roedores mediante procesamiento de imágenes, con interfaz gráfica y generación de imágenes anotadas.",
+    "en": "Desktop application for automated rodent detection through image processing, with a graphical interface and annotated image output."
+  },
+  "tags": ["Python", "OpenCV", "Tkinter"],
+  "repoUrl": "https://github.com/BARTO23/deteccion-roedores-app"
+}

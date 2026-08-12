@@ -1,0 +1,89 @@
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 56px 0;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.sec-head h2 {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sec-sub {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: -18px;
+  margin-bottom: 26px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-panel {
+  padding: 44px 36px;
+  text-align: center;
+}
+.contact-panel h2 {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.contact-panel p {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  margin-bottom: 26px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.faq-item {
+  padding: 20px 24px;
+}
+.faq-item h3 {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.faq-item p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}

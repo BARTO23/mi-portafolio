@@ -1,0 +1,128 @@
+---
+import Glass from './Glass.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const { data } = project;
+const t = getUI(lang);
+const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/${data.slug}`;
+---
+
+<Glass as="article" class="card reveal">
+  <div class="card-top">
+    <span class="card-title">{data.title}</span>
+    <span class="card-badge">{data.badge[lang]}</span>
+  </div>
+  <p class="card-desc">{data.description[lang]}</p>
+  {
+    data.result && (
+      <p class="card-result">{data.result[lang]}</p>
+    )
+  }
+  <div class="tags">
+    {data.tags.map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+  <div class="card-links">
+    {data.repoUrl && (
+      <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
+        {t.projects.linkText}
+      </a>
+    )}
+    <a class="card-link card-link-detail" href={detailHref}>{t.projects.viewDetail}</a>
+  </div>
+</Glass>
+
+<style>
+  .card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+  .card-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--spark);
+    background: var(--spark-soft);
+    border: 1px solid color-mix(in oklch, var(--spark) 30%, transparent);
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+    flex: 1;
+  }
+  .card-result {
+    color: var(--green);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: color-mix(in oklch, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .card-link {
+    font-size: 13px;
+    color: var(--glass);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+  .card-link:focus-visible {
+    outline: 2px solid var(--glass);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .card-link-detail {
+    color: var(--text-muted);
+  }
+</style>

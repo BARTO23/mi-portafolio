@@ -1,0 +1,19 @@
+---
+// Static root: no server to read Accept-Language, so redirect client-side by
+// navigator.language, falling back to /es for no-JS clients/crawlers.
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Juan Pablo Tobar</title>
+    <meta name="robots" content="noindex" />
+    <noscript><meta http-equiv="refresh" content="0; url=/es" /></noscript>
+    <script is:inline>
+      var preferred = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+      location.replace('/' + preferred);
+    </script>
+  </head>
+  <body></body>
+</html>

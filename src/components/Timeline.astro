@@ -1,0 +1,92 @@
+---
+import Glass from './Glass.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  items: CollectionEntry<'experience'>[];
+  lang: Locale;
+}
+
+const { items, lang } = Astro.props;
+---
+
+<Glass class="timeline-panel">
+  <div class="timeline">
+    {
+      items.map((item) => (
+        <div class="tl-item">
+          <div class="tl-date">{item.data.dateRange[lang]}</div>
+          <div>
+            <div class="tl-role">{item.data.role[lang]}</div>
+            <div class="tl-org">{item.data.org}</div>
+            <div class="tl-desc">
+              {item.data.description[lang]}
+              <ul>
+                {item.data.bullets.map((b) => (
+                  <li>{b[lang]}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Glass>
+
+<style>
+  .timeline-panel {
+    padding: 6px 26px;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+  }
+  .tl-item:first-child {
+    border-top: none;
+  }
+  .tl-date {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-dim);
+    padding-top: 2px;
+  }
+  .tl-role {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .tl-org {
+    color: var(--glass);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .tl-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .tl-desc ul {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .tl-desc li {
+    margin-bottom: 5px;
+  }
+  @media (max-width: 680px) {
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

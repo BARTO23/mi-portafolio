@@ -1,0 +1,34 @@
+{
+  "org": "Globant · Medellín",
+  "role": {
+    "es": "Data Engineer Trainee",
+    "en": "Data Engineer Trainee"
+  },
+  "dateRange": {
+    "es": "Jul 2025 — Ene 2026",
+    "en": "Jul 2025 — Jan 2026"
+  },
+  "description": {
+    "es": "Formación intensiva en ingeniería de datos. Sin proyecto de cliente asignado, construí soluciones propias de punta a punta:",
+    "en": "Intensive data engineering training. With no client project assigned, I built my own solutions end to end:"
+  },
+  "bullets": [
+    {
+      "es": "Pipeline ETL en Python con carga a Amazon S3 y visualización en Next.js.",
+      "en": "Python ETL pipeline loading to Amazon S3 with a Next.js visualization layer."
+    },
+    {
+      "es": "Agente RAG con Google ADK y Vertex AI para búsqueda semántica de documentos.",
+      "en": "RAG agent with Google ADK and Vertex AI for semantic document search."
+    },
+    {
+      "es": "APIs REST con FastAPI y Flask conectando datos con aplicaciones web.",
+      "en": "REST APIs with FastAPI and Flask connecting data to web applications."
+    },
+    {
+      "es": "Trabajo en equipo bajo Scrum, con Git y flujos de revisión de código.",
+      "en": "Teamwork under Scrum, using Git and code review workflows."
+    }
+  ],
+  "order": 1
+}
