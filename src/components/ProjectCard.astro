@@ -50,6 +50,21 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
   .card:hover {
     transform: translateY(-3px);
   }
+  .card:first-child {
+    padding: 30px 32px;
+  }
+  .card:first-child .card-title {
+    font-size: 19px;
+  }
+  .card:first-child .card-desc {
+    font-size: 14.5px;
+    max-width: 62ch;
+  }
+  @media (min-width: 681px) {
+    .card:first-child .card-links {
+      margin-top: 2px;
+    }
+  }
   .card-top {
     display: flex;
     align-items: flex-start;

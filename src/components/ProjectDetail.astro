@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Glass from './Glass.astro';
@@ -21,6 +22,14 @@ const basePath = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/${
 const altBasePath = lang === 'es' ? `/en/projects/${data.slug}` : `/es/proyectos/${data.slug}`;
 const homeHref = lang === 'es' ? '/es' : '/en';
 const title = `${data.title} — ${t.meta.titleHome}`;
+
+const otherProjects = (await getCollection('projects'))
+  .filter((p) => p.data.slug !== data.slug)
+  .sort((a, b) => a.data.order - b.data.order);
+
+function detailHref(slug: string) {
+  return lang === 'es' ? `/es/proyectos/${slug}` : `/en/projects/${slug}`;
+}
 ---
 
 <BaseLayout lang={lang}>
@@ -35,7 +44,7 @@ const title = `${data.title} — ${t.meta.titleHome}`;
     <div class="wrap detail">
       <a class="back" href={`${homeHref}#proyectos`}>{lang === 'es' ? '← Volver a proyectos' : '← Back to projects'}</a>
 
-      <Glass as="article" class="detail-panel">
+      <Glass as="article" class="detail-panel reveal">
         <div class="card-top">
           <span class="card-title">{data.title}</span>
           <span class="card-badge">{data.badge[lang]}</span>
@@ -45,21 +54,33 @@ const title = `${data.title} — ${t.meta.titleHome}`;
         <div class="tags">
           {data.tags.map((tag) => <span class="tag">{tag}</span>)}
         </div>
-        {
-          data.repoUrl && (
+        <div class="card-links">
+          {data.repoUrl && (
             <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
               {t.projects.linkText}
             </a>
-          )
-        }
-        {
-          data.demoUrl && (
+          )}
+          {data.demoUrl && (
             <a class="card-link" href={data.demoUrl} target="_blank" rel="noopener">
               {lang === 'es' ? 'Ver demo →' : 'View demo →'}
             </a>
-          )
-        }
+          )}
+        </div>
       </Glass>
+
+      <section class="other-projects" aria-labelledby="other-projects-title">
+        <h2 id="other-projects-title">{lang === 'es' ? 'Otros proyectos' : 'Other projects'}</h2>
+        <div class="other-grid">
+          {
+            otherProjects.map((p) => (
+              <Glass as="a" href={detailHref(p.data.slug)} class="other-card reveal">
+                <span class="other-title">{p.data.title}</span>
+                <span class="other-badge">{p.data.badge[lang]}</span>
+              </Glass>
+            ))
+          }
+        </div>
+      </section>
     </div>
     <Footer lang={lang} />
   </main>
@@ -67,23 +88,35 @@ const title = `${data.title} — ${t.meta.titleHome}`;
 
 <style>
   .detail {
-    padding: 40px 0 20px;
+    padding: 48px 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
   .back {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 20px;
+    padding: 6px 10px;
+    margin-left: -10px;
+    border-radius: 999px;
     color: var(--text-muted);
-    font-size: 13.5px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
   .back:hover {
     color: var(--text);
+    background: color-mix(in oklch, var(--text) 6%, transparent);
+    transform: translateX(-2px);
   }
   .detail-panel {
-    padding: 30px;
+    padding: 36px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
   .card-top {
     display: flex;
@@ -93,9 +126,12 @@ const title = `${data.title} — ${t.meta.titleHome}`;
   }
   .card-title {
     font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--text);
+    font-weight: 700;
+    font-size: clamp(22px, 3.4vw, 30px);
+    background: linear-gradient(100deg, var(--text) 55%, var(--glass) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
   .card-badge {
     font-family: var(--font-mono);
@@ -132,6 +168,12 @@ const title = `${data.title} — ${t.meta.titleHome}`;
     padding: 3px 9px;
     border-radius: 20px;
   }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 4px;
+  }
   .card-link {
     font-size: 14px;
     color: var(--glass);
@@ -140,5 +182,41 @@ const title = `${data.title} — ${t.meta.titleHome}`;
   }
   .card-link:hover {
     text-decoration: underline;
+  }
+
+  .other-projects h2 {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .other-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    text-decoration: none;
+    transition: transform 0.18s ease;
+  }
+  .other-card:hover {
+    transform: translateY(-3px);
+  }
+  .other-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .other-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    width: fit-content;
   }
 </style>

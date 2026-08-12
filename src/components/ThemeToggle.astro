@@ -8,7 +8,7 @@ const { labelLight, labelDark } = Astro.props;
 
 <button
   id="theme-toggle"
-  class="theme-toggle"
+  class="theme-toggle glass"
   type="button"
   aria-label={labelDark}
   data-label-light={labelLight}
@@ -21,22 +21,24 @@ const { labelLight, labelDark } = Astro.props;
 </button>
 
 <style>
-  .theme-toggle {
+  .theme-toggle.glass {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 34px;
     height: 34px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
+    transition: color 0.15s, transform 0.15s;
   }
-  .theme-toggle:hover {
+  .theme-toggle.glass::before,
+  .theme-toggle.glass::after {
+    border-radius: 999px;
+  }
+  .theme-toggle.glass:hover {
     color: var(--text);
-    border-color: var(--text-dim);
+    transform: translateY(-1px);
   }
   .theme-toggle:focus-visible {
     outline: 2px solid var(--glass);

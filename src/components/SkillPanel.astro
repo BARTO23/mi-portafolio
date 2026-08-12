@@ -10,25 +10,28 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getUI(lang);
-const groups: [keyof typeof stackSkills, string][] = [
-  ['languages', t.stack.groups.languages],
-  ['frontend', t.stack.groups.frontend],
-  ['backend', t.stack.groups.backend],
-  ['data', t.stack.groups.data],
-  ['databases', t.stack.groups.databases],
-  ['tools', t.stack.groups.tools],
+const groups: [keyof typeof stackSkills, string, string][] = [
+  ['languages', t.stack.groups.languages, 'var(--glass)'],
+  ['frontend', t.stack.groups.frontend, 'var(--violet)'],
+  ['backend', t.stack.groups.backend, 'var(--spark)'],
+  ['data', t.stack.groups.data, 'var(--green)'],
+  ['databases', t.stack.groups.databases, 'var(--amber)'],
+  ['tools', t.stack.groups.tools, 'var(--cyan)'],
 ];
 ---
 
 <Glass class="skill-panel">
   <div class="skill-groups">
     {
-      groups.map(([key, label]) => (
+      groups.map(([key, label, color]) => (
         <div>
-          <div class="skill-group-label" set:html={label} />
+          <div class="skill-group-label" style={`--group-color: ${color}`}>
+            <span class="skill-group-dot" />
+            <span set:html={label} />
+          </div>
           <div class="skill-chips">
             {stackSkills[key].map((chip) => (
-              <span class="chip">{chip}</span>
+              <span class="chip" style={`--group-color: ${color}`}>{chip}</span>
             ))}
           </div>
         </div>
@@ -52,11 +55,23 @@ const groups: [keyof typeof stackSkills, string][] = [
     }
   }
   .skill-group-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--spark);
-    margin-bottom: 9px;
+    font-weight: 600;
+    color: var(--group-color);
+    margin-bottom: 10px;
     letter-spacing: 0.03em;
+  }
+  .skill-group-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--group-color);
+    box-shadow: 0 0 6px color-mix(in oklch, var(--group-color) 70%, transparent);
   }
   .skill-chips {
     display: flex;
@@ -66,10 +81,15 @@ const groups: [keyof typeof stackSkills, string][] = [
   .chip {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--text);
-    background: color-mix(in oklch, var(--text) 4.5%, transparent);
-    border: 1px solid var(--border);
+    color: var(--group-color);
+    background: color-mix(in oklch, var(--group-color) 10%, transparent);
+    border: 1px solid color-mix(in oklch, var(--group-color) 28%, transparent);
     padding: 5px 11px;
-    border-radius: 8px;
+    border-radius: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover {
+    background: color-mix(in oklch, var(--group-color) 18%, transparent);
+    border-color: color-mix(in oklch, var(--group-color) 45%, transparent);
   }
 </style>

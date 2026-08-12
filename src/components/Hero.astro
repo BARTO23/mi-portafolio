@@ -22,9 +22,9 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
   <p class="role" set:html={t.hero.role} />
   <p class="lede" set:html={t.hero.lede} />
   <div class="cta-row">
-    <a class="btn btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
-    <a class="btn btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
+    <a class="btn glass btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
+    <a class="btn glass btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
+    <a class="btn glass btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
   </div>
 </section>
 
@@ -55,10 +55,21 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
   .hero {
     padding: 88px 0 64px;
   }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   .term {
     padding: 22px 26px 26px;
     font-family: var(--font-mono);
     font-size: 14px;
+    animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .term-bar {
     display: flex;
@@ -78,6 +89,16 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
   }
   .term-bar span:nth-child(3) {
     background: #28c941;
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(40, 201, 65, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(40, 201, 65, 0);
+    }
   }
   .term-line {
     color: var(--text-muted);
@@ -103,20 +124,31 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
   }
   h1 {
     font-family: var(--font-mono);
-    font-size: clamp(28px, 5vw, 42px);
+    font-size: clamp(32px, 6vw, 54px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 26px 0 10px;
+    line-height: 1.08;
+    margin: 28px 0 12px;
     color: var(--text);
+    animation: hero-in 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   h1 .accent {
-    color: var(--glass);
+    background: linear-gradient(100deg, var(--glass) 20%, var(--spark) 80%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
   .role {
-    font-size: 17px;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
     color: var(--text-muted);
-    font-weight: 500;
-    margin-bottom: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: hero-in 0.6s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .role::before {
+    content: '> ';
+    color: var(--green);
   }
   .lede {
     max-width: 600px;
@@ -124,6 +156,7 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     font-size: 15.5px;
     line-height: 1.7;
     margin-bottom: 30px;
+    animation: hero-in 0.6s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .lede :global(b) {
     color: var(--text);
@@ -133,8 +166,9 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    animation: hero-in 0.6s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .btn {
+  .btn.glass {
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 14px;
@@ -144,28 +178,23 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-    border: 1px solid var(--border);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .btn:hover {
+  .btn.glass::before,
+  .btn.glass::after {
+    border-radius: var(--radius-sm);
+  }
+  .btn.glass:hover {
     transform: translateY(-2px);
   }
-  .btn:focus-visible {
+  .btn.glass:focus-visible {
     outline: 2px solid var(--glass);
     outline-offset: 3px;
   }
   .btn-primary {
-    background: var(--glass-soft);
     color: var(--glass);
-    border-color: color-mix(in oklch, var(--glass) 35%, transparent);
-  }
-  .btn-primary:hover {
-    border-color: var(--glass);
   }
   .btn-ghost {
     color: var(--text);
-  }
-  .btn-ghost:hover {
-    border-color: var(--text-dim);
   }
 </style>

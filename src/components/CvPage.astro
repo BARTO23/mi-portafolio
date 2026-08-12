@@ -120,23 +120,35 @@ const jsonLd = {
     padding: 40px 0 20px;
   }
   .back {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 20px;
+    padding: 6px 10px;
+    margin-left: -10px;
+    border-radius: 999px;
     color: var(--text-muted);
-    font-size: 13.5px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
   .back:hover {
     color: var(--text);
+    background: color-mix(in oklch, var(--text) 6%, transparent);
+    transform: translateX(-2px);
   }
   .cv-header {
-    padding: 30px;
+    padding: 32px;
     margin-bottom: 20px;
   }
   .cv-header h1 {
     font-family: var(--font-mono);
-    font-size: 26px;
-    color: var(--text);
+    font-size: clamp(24px, 4vw, 32px);
+    background: linear-gradient(100deg, var(--text) 55%, var(--glass) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
     margin-bottom: 6px;
   }
   .cv-header .role {

@@ -13,8 +13,10 @@
   position: relative;
   isolation: isolate;
   border-radius: var(--radius);
-  background: color-mix(in oklch, var(--glass-tint) 8%, var(--glass-surface));
+  background: color-mix(in oklch, var(--glass-tint) 14%, var(--glass-surface));
   box-shadow:
+    0 24px 60px -20px var(--glass-elevation),
+    0 4px 16px -6px var(--glass-elevation),
     inset 0 1px 0 0 var(--glass-shadow-top),
     inset 0 -1px 1px 0 var(--glass-shadow-bottom);
 }
@@ -26,15 +28,15 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(220%);
+  -webkit-backdrop-filter: blur(24px) saturate(220%);
 }
 
 /* layer 5: progressive displacement — positive support detection only */
 @supports (backdrop-filter: blur(1px) url(#a)) or (-webkit-backdrop-filter: blur(1px) url(#a)) {
   .glass::before {
-    backdrop-filter: blur(20px) saturate(180%) url(#liquid-glass);
-    -webkit-backdrop-filter: blur(20px) saturate(180%) url(#liquid-glass);
+    backdrop-filter: blur(24px) saturate(220%) url(#liquid-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(220%) url(#liquid-glass);
   }
 }
 
@@ -101,16 +103,21 @@
   }
 }
 
-/* ---------- ambient background ---------- */
+/* ---------- ambient background ----------
+   backdrop-filter only blurs what's actually behind an element — over a flat
+   color it does nothing. These blobs exist so every .glass panel (hero,
+   cards, nav) has real color/light to refract, not just the page corners. */
 .mesh {
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(650px 500px at 12% 8%, color-mix(in oklch, var(--glass) 16%, transparent), transparent 60%),
-    radial-gradient(700px 550px at 88% 18%, color-mix(in oklch, var(--spark) 10%, transparent), transparent 60%),
-    radial-gradient(800px 650px at 50% 92%, color-mix(in oklch, var(--glass) 9%, transparent), transparent 60%);
+    radial-gradient(900px 700px at 18% 0%, color-mix(in oklch, var(--glass) 38%, transparent), transparent 65%),
+    radial-gradient(800px 650px at 82% 22%, color-mix(in oklch, var(--spark) 30%, transparent), transparent 65%),
+    radial-gradient(750px 600px at 50% 55%, color-mix(in oklch, var(--violet) 22%, transparent), transparent 68%),
+    radial-gradient(700px 600px at 8% 85%, color-mix(in oklch, var(--cyan) 26%, transparent), transparent 65%),
+    radial-gradient(850px 700px at 95% 95%, color-mix(in oklch, var(--amber) 20%, transparent), transparent 65%);
   animation: drift 26s ease-in-out infinite alternate;
 }
 

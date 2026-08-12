@@ -80,10 +80,10 @@ const altHref = lang === 'es' ? '/en' : '/es';
         <p class="sec-sub">{t.faq.sub}</p>
         <div class="faq-list">
           {
-            t.faq.items.map((item) => (
+            t.faq.items.map((item, i) => (
               <Glass as="article" class="faq-item reveal">
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
+                <h3><span class="faq-q">Q{String(i + 1).padStart(2, '0')}</span>{item.question}</h3>
+                <p><span class="faq-a">A</span>{item.answer}</p>
               </Glass>
             ))
           }
