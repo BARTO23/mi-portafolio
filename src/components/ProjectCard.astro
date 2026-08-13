@@ -80,11 +80,11 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
   .card-badge {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    color: var(--spark);
+    color: var(--text-muted);
     background: var(--spark-soft);
-    border: 1px solid color-mix(in oklch, var(--spark) 30%, transparent);
+    border: 1px solid var(--border);
     padding: 3px 8px;
-    border-radius: 20px;
+    border-radius: var(--radius);
     white-space: nowrap;
   }
   .card-desc {
@@ -109,10 +109,10 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
-    background: color-mix(in oklch, var(--text) 4%, transparent);
+    background: var(--spark-soft);
     border: 1px solid var(--border);
     padding: 3px 9px;
-    border-radius: 20px;
+    border-radius: var(--radius);
   }
   .card-links {
     display: flex;

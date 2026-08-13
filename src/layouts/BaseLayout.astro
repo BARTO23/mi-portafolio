@@ -1,11 +1,16 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/geist-sans/latin-400.css';
+import '@fontsource/geist-sans/latin-500.css';
+import '@fontsource/geist-sans/latin-600.css';
+import '@fontsource/geist-sans/latin-700.css';
+import '@fontsource/geist-mono/latin-400.css';
+import '@fontsource/geist-mono/latin-500.css';
+import '@fontsource/geist-mono/latin-600.css';
+import '@fontsource/geist-mono/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/glass.css';
 import '../styles/sections.css';
-import LiquidGlassDefs from '../components/LiquidGlassDefs.astro';
 
 interface Props {
   lang: 'es' | 'en';
@@ -27,27 +32,11 @@ const { lang } = Astro.props;
       })();
     </script>
     <ClientRouter />
-    <!--
-      Lightning CSS (used internally by @tailwindcss/vite) rewrites
-      `backdrop-filter` into `-webkit-backdrop-filter` only, silently
-      dropping the standard property Chrome/Firefox actually read — even
-      when indirected through a custom property. is:inline skips Vite's CSS
-      pipeline entirely, so this survives untouched. See src/styles/glass.css.
-    -->
-    <style is:inline>
-      .glass::before {
-        backdrop-filter: var(--bf);
-      }
-    </style>
     <slot name="head" />
   </head>
   <body>
-    <LiquidGlassDefs />
-    <div class="mesh"></div>
-    <div class="grain"></div>
     <slot />
     <script>
-      import '../scripts/glass-pointer.ts';
       import '../scripts/glass-adaptive.ts';
     </script>
   </body>
@@ -80,7 +69,6 @@ const { lang } = Astro.props;
     -webkit-font-smoothing: antialiased;
     position: relative;
     min-height: 100vh;
-    overflow-x: hidden;
   }
   ::selection {
     background: var(--glass-soft);

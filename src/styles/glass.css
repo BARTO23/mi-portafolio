@@ -1,106 +1,16 @@
 /*
-  Five-layer liquid glass material.
-  1. refraction   — backdrop-filter blur+saturate (always on)
-  5. displacement — SVG feDisplacementMap, layered on top only when the
-                     browser positively supports it (@supports, not a
-                     negative/fallback check) — see design.md decision.
-  2. specular      — pointer-following + static gradient border
-  3. depth shadow  — inset light-top / dark-bottom
-  4. adaptive tint — color-mix(in oklch, ...) so it never desaturates
+  Flat card surface (formerly a 5-layer liquid-glass material — replaced
+  per user request to match pheralb.dev's minimal, border-only aesthetic).
+  No backdrop-filter, no gradient mesh, no specular highlight: a 1px border,
+  a near-transparent fill, and a barely-there shadow.
 */
 
 .glass {
   position: relative;
-  isolation: isolate;
   border-radius: var(--radius);
-  background: color-mix(in oklch, var(--glass-tint) 14%, var(--glass-surface));
-  box-shadow:
-    0 24px 60px -20px var(--glass-elevation),
-    0 4px 16px -6px var(--glass-elevation),
-    inset 0 1px 0 0 var(--glass-shadow-top),
-    inset 0 -1px 1px 0 var(--glass-shadow-bottom);
-  /* --bf lives on the real element, not ::before: a pseudo-element's own
-     declaration for a custom property always wins over an inherited value
-     regardless of specificity, so any future per-instance override set via
-     inline style on a .glass element (e.g. from JS) would otherwise never
-     be able to beat a same-property rule written directly against ::before. */
-  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-}
-
-/* layer 5: progressive displacement — positive support detection only */
-@supports (backdrop-filter: blur(1px) url(#a)) or (-webkit-backdrop-filter: blur(1px) url(#a)) {
-  .glass {
-    --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#liquid-glass);
-  }
-}
-
-/* ---------- battery saver (glass-adaptive.ts) ----------
-   navigator.getBattery() dropping --glass-blur/--glass-saturate on :root is
-   cheap; the SVG displacement re-blur is the expensive part, so drop it
-   outright here rather than just shrinking its radius. */
-:root.battery-saver .glass {
-  --bf: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-}
-
-/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
-   Translucency is inherently a contrast trade-off. Rather than tune alpha
-   per-token, fall back toward the opaque card surface and a real border. */
-:root.high-contrast .glass {
-  background: color-mix(in oklch, var(--glass-tint) 10%, var(--bg-card) 92%);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  --bf: blur(var(--glass-blur)) saturate(140%);
-}
-
-/* layer 1: refraction
-   The backdrop-filter/-webkit-backdrop-filter value is indirected through a
-   custom property. Lightning CSS (used internally by @tailwindcss/vite)
-   otherwise treats the identical-value standard+prefixed pair as redundant
-   and silently drops the *standard* property — which is the one Chrome and
-   Firefox actually read — leaving only the Safari-only prefix. Custom
-   properties are opaque to that dedup pass, so both declarations survive. */
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  backdrop-filter: var(--bf);
-  -webkit-backdrop-filter: var(--bf);
-}
-
-/* layer 2: specular highlight border (static gradient + pointer-follow radial) */
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  padding: 1px;
-  background:
-    radial-gradient(280px 280px at var(--mx, 25%) var(--my, 10%), var(--glass-border-top), transparent 60%),
-    linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .glass {
-    background: var(--bg-card);
-  }
-}
-
-/* ---------- pointer-highlight opt-out ---------- */
-@media (pointer: coarse) {
-  .glass::after {
-    background: linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
-  }
+  box-shadow: var(--card-shadow);
 }
 
 /* ---------- scroll-driven entrance ---------- */
@@ -125,50 +35,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glass::after {
-    background: linear-gradient(135deg, var(--glass-border-top), transparent 35%, transparent 65%, var(--glass-border-bottom));
-  }
-}
-
-/* ---------- ambient background ----------
-   backdrop-filter only blurs what's actually behind an element — over a flat
-   color it does nothing. These blobs exist so every .glass panel (hero,
-   cards, nav) has real color/light to refract, not just the page corners. */
-.mesh {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 700px at 18% 0%, color-mix(in oklch, var(--glass) 38%, transparent), transparent 65%),
-    radial-gradient(800px 650px at 82% 22%, color-mix(in oklch, var(--spark) 30%, transparent), transparent 65%),
-    radial-gradient(750px 600px at 50% 55%, color-mix(in oklch, var(--violet) 22%, transparent), transparent 68%),
-    radial-gradient(700px 600px at 8% 85%, color-mix(in oklch, var(--cyan) 26%, transparent), transparent 65%),
-    radial-gradient(850px 700px at 95% 95%, color-mix(in oklch, var(--amber) 20%, transparent), transparent 65%);
-  animation: drift 26s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-2%, 2%) scale(1.05);
-  }
-}
-
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mesh {
-    animation: none;
-  }
+/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
+   Flat borders already read well at default contrast; bump them further
+   and drop the barely-visible shadow, which does nothing for legibility. */
+:root.high-contrast .glass {
+  border-color: var(--text-dim);
+  box-shadow: none;
 }

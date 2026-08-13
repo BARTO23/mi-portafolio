@@ -1,109 +1,74 @@
 /*
-  Design tokens, authored in OKLCH so theme derivation and the glass tint's
-  color-mix() stay perceptually uniform instead of desaturating at the
-  light/dark extremes the way RGB/HSL interpolation does.
-
+  Flat, monochrome design system — modeled on pheralb.dev: neutral-900 bg,
+  neutral-800 1px borders, Geist Sans/Mono, no glass/blur/gradient material.
   Light is the default :root palette; dark overrides via prefers-color-scheme
-  and via [data-theme] for the manual toggle. This mirrors the original dark
-  palette's hue/character (navy bg, pastel-blue accent, coral accent, mint
-  green) rather than inventing a new identity.
+  and via [data-theme] for the manual toggle.
 */
 
 :root {
   /* surfaces */
-  --bg: oklch(97% 0.005 265);
-  --bg-elevated: oklch(99% 0.003 265);
-  --bg-card: oklch(99% 0.003 265);
-  --border: oklch(90% 0.012 265);
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-card: transparent;
+  --border: #e5e5e5;
 
   /* text */
-  --text: oklch(22% 0.02 270);
-  --text-muted: oklch(46% 0.03 270);
-  --text-dim: oklch(52% 0.02 270);
+  --text: #171717;
+  --text-muted: #525252;
+  --text-dim: #a3a3a3;
 
-  /* accents */
-  --glass: oklch(54% 0.15 250);
-  --glass-soft: oklch(54% 0.15 250 / 0.10);
-  --spark: oklch(58% 0.17 40);
-  --spark-soft: oklch(58% 0.17 40 / 0.12);
-  --green: oklch(52% 0.13 145);
-  --violet: oklch(56% 0.16 305);
-  --amber: oklch(60% 0.15 75);
-  --cyan: oklch(55% 0.11 210);
+  /* accents — kept restrained, not saturated: a highlight cue, not a brand color */
+  --glass: #404040;
+  --glass-soft: rgba(64, 64, 64, 0.08);
+  --spark: #525252;
+  --spark-soft: rgba(64, 64, 64, 0.06);
+  --green: #16a34a;
 
-  /* glass material */
-  --glass-tint: var(--glass);
-  --glass-surface: oklch(99% 0 0 / 0.5);
-  --glass-border-top: oklch(100% 0 0 / 0.65);
-  --glass-border-bottom: oklch(0% 0 0 / 0.08);
-  --glass-shadow-top: oklch(100% 0 0 / 0.5);
-  --glass-shadow-bottom: oklch(0% 0 0 / 0.08);
-  --glass-elevation: oklch(35% 0.03 270 / 0.16);
-  /* overridden at runtime by glass-adaptive.ts in battery-saver mode */
-  --glass-blur: 24px;
-  --glass-saturate: 220%;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
-  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius: 18px;
-  --radius-sm: 10px;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --radius: 6px;
+  --radius-sm: 6px;
   --maxw: 880px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: oklch(16% 0.02 265);
-    --bg-elevated: oklch(19% 0.02 265);
-    --bg-card: oklch(21% 0.03 275);
-    --border: oklch(27% 0.03 275);
+    --bg: #171717;
+    --bg-elevated: #171717;
+    --bg-card: transparent;
+    --border: #262626;
 
-    --text: oklch(92% 0.02 270);
-    --text-muted: oklch(58% 0.03 270);
-    --text-dim: oklch(62% 0.03 275);
+    --text: #ffffff;
+    --text-muted: #d1d5db;
+    --text-dim: #a1a1aa;
 
-    --glass: oklch(82% 0.08 250);
-    --glass-soft: oklch(82% 0.08 250 / 0.10);
-    --spark: oklch(75% 0.14 40);
-    --spark-soft: oklch(75% 0.14 40 / 0.12);
-    --green: oklch(83% 0.12 145);
-    --violet: oklch(78% 0.11 305);
-    --amber: oklch(80% 0.13 75);
-    --cyan: oklch(80% 0.09 210);
+    --glass: #d4d4d4;
+    --glass-soft: rgba(255, 255, 255, 0.06);
+    --spark: #d4d4d4;
+    --spark-soft: rgba(38, 38, 38, 0.6);
+    --green: #4ade80;
 
-    --glass-tint: var(--glass);
-    --glass-surface: oklch(34% 0.025 270 / 0.4);
-    --glass-border-top: oklch(100% 0 0 / 0.4);
-    --glass-border-bottom: oklch(0% 0 0 / 0.35);
-    --glass-shadow-top: oklch(100% 0 0 / 0.16);
-    --glass-shadow-bottom: oklch(0% 0 0 / 0.22);
-    --glass-elevation: oklch(0% 0 0 / 0.55);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: oklch(16% 0.02 265);
-  --bg-elevated: oklch(19% 0.02 265);
-  --bg-card: oklch(21% 0.03 275);
-  --border: oklch(27% 0.03 275);
+  --bg: #171717;
+  --bg-elevated: #171717;
+  --bg-card: transparent;
+  --border: #262626;
 
-  --text: oklch(92% 0.02 270);
-  --text-muted: oklch(58% 0.03 270);
-  --text-dim: oklch(62% 0.03 275);
+  --text: #ffffff;
+  --text-muted: #d1d5db;
+  --text-dim: #a1a1aa;
 
-  --glass: oklch(82% 0.08 250);
-  --glass-soft: oklch(82% 0.08 250 / 0.10);
-  --spark: oklch(75% 0.14 40);
-  --spark-soft: oklch(75% 0.14 40 / 0.12);
-  --green: oklch(83% 0.12 145);
-  --violet: oklch(78% 0.11 305);
-  --amber: oklch(80% 0.13 75);
-  --cyan: oklch(80% 0.09 210);
+  --glass: #d4d4d4;
+  --glass-soft: rgba(255, 255, 255, 0.06);
+  --spark: #d4d4d4;
+  --spark-soft: rgba(38, 38, 38, 0.6);
+  --green: #4ade80;
 
-  --glass-tint: var(--glass);
-  --glass-surface: oklch(34% 0.025 270 / 0.4);
-  --glass-border-top: oklch(100% 0 0 / 0.4);
-  --glass-border-bottom: oklch(0% 0 0 / 0.35);
-  --glass-shadow-top: oklch(100% 0 0 / 0.16);
-  --glass-shadow-bottom: oklch(0% 0 0 / 0.22);
-  --glass-elevation: oklch(0% 0 0 / 0.55);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }

@@ -32,10 +32,6 @@ const { labelLight, labelDark } = Astro.props;
     cursor: pointer;
     transition: color 0.15s, transform 0.15s;
   }
-  .theme-toggle.glass::before,
-  .theme-toggle.glass::after {
-    border-radius: 999px;
-  }
   .theme-toggle.glass:hover {
     color: var(--text);
     transform: translateY(-1px);

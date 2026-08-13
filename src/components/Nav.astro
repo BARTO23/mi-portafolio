@@ -45,17 +45,10 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     top: 0;
     z-index: 50;
     border-radius: 0;
-    /* backdrop-filter on position:sticky elements doesn't recompute against
-       live scrolled content in Chromium (known engine quirk) — fall back to
-       a near-opaque tinted fill so text underneath never bleeds through. */
-    background: color-mix(in oklch, var(--bg) 86%, var(--glass-tint) 14%);
-  }
-  nav.glass::before {
-    border-radius: 0;
-  }
-  nav.glass::after {
-    border-radius: 0;
-    padding: 0 0 1px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: none;
   }
   .wrap {
     max-width: var(--maxw);
@@ -125,10 +118,6 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     border-radius: 999px;
     padding: 6px 10px;
     transition: color 0.15s, transform 0.15s;
-  }
-  .lang-switch.glass::before,
-  .lang-switch.glass::after {
-    border-radius: 999px;
   }
   .lang-switch.glass:hover {
     color: var(--text);
