@@ -48,23 +48,27 @@
   "faq": {
     "num": "04",
     "title": "Frequently asked questions",
-    "sub": "What people (and AI assistants) tend to ask.",
+    "sub": "What people usually ask me.",
     "items": [
       {
-        "question": "What does a data engineer in Medellín do?",
-        "answer": "Juan Pablo Tobar is a Systems Engineer in Medellín, Colombia, who designs ETL pipelines with Python, PySpark, and Airflow, loading and transforming data so teams and applications can consume it reliably."
+        "question": "What kind of role are you looking for?",
+        "answer": "Data Engineering or Full Stack, remote or in Medellín. I fit best on teams that need data carried end to end: from ingestion to the interface that uses it."
       },
       {
-        "question": "Who builds ETL pipelines with Python and Airflow in Colombia?",
-        "answer": "Juan Pablo Tobar (barto), a Systems Engineer in Medellín, Colombia, builds end-to-end ETL pipelines with Python, PySpark, and Apache Airflow, from ingestion to loading into cloud storage like Amazon S3."
+        "question": "What do you use for data work?",
+        "answer": "Python, PySpark, and Apache Airflow for ETL pipelines, loading into cloud storage like Amazon S3."
       },
       {
-        "question": "Are there full stack engineers with RAG and Vertex AI experience in Medellín?",
-        "answer": "Yes: Juan Pablo Tobar is a Full Stack & Data Engineer in Medellín, Colombia, with experience building RAG agents on Google Vertex AI and ADK, plus React/Next.js interfaces and FastAPI backends."
+        "question": "What have you built with generative AI?",
+        "answer": "RAG agents on Google Vertex AI and ADK, such as one that answers natural-language questions about documents in Google Drive."
       },
       {
-        "question": "How do I contact Juan Pablo Tobar about a Data Engineering or Full Stack role?",
-        "answer": "Juan Pablo Tobar, a Systems Engineer in Medellín, Colombia, is open to remote roles or roles in Medellín. Reach him at juanpablococtm@gmail.com or see his work at github.com/BARTO23."
+        "question": "And web development?",
+        "answer": "Interfaces in React and Next.js, and APIs in FastAPI and Flask that connect data to applications."
+      },
+      {
+        "question": "How do I reach you?",
+        "answer": "By email at juanpablococtm@gmail.com. My code is on github.com/BARTO23."
       }
     ]
   },
