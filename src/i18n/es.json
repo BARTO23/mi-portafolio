@@ -13,12 +13,12 @@
   },
   "hero": {
     "terminalCmd": "whoami",
-    "typed": "Ingeniero de Sistemas — construyo pipelines, APIs e interfaces.",
+    "typed": "Ingeniero de Sistemas. Construyo pipelines, APIs e interfaces.",
     "name": "Juan Pablo Tobar",
     "nameAccent": "Muñoz",
-    "role": "Full Stack &amp; Data Engineer — Medellín, Colombia",
+    "role": "Full Stack &amp; Data Engineer en Medellín, Colombia",
     "lede": "Ingeniero de Sistemas que construye <b>de punta a punta</b>: pipelines de datos que procesan información real, agentes con <b>IA generativa</b> que resuelven problemas concretos, e interfaces que la gente realmente usa. Cuando no hay un proyecto asignado, construyo uno.",
-    "ctaGithub": "→ github.com/BARTO23",
+    "ctaGithub": "GitHub",
     "ctaEmail": "Escribirme",
     "ctaLinkedin": "LinkedIn"
   },
@@ -26,8 +26,8 @@
     "num": "02",
     "title": "Proyectos",
     "sub": "Cosas que construí por iniciativa propia, no porque me las pidieran.",
-    "linkText": "Ver repositorio →",
-    "viewDetail": "Ver detalle →"
+    "linkText": "Repositorio",
+    "viewDetail": "Detalles"
   },
   "experience": {
     "num": "01",

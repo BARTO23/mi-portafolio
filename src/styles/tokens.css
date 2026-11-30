@@ -9,7 +9,7 @@
 
 :root {
   /* surfaces */
-  --bg: #ffffff;
+  --bg: #f7f7f8;
   --bg-elevated: #ffffff;
   --bg-card: transparent;
   --border: #e5e5e5;
@@ -29,37 +29,36 @@
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 
   /* frosted glass material (consumed only by glass.css) */
-  --frost-fill: rgba(255, 255, 255, 0.52);
-  --frost-fill-hover: rgba(255, 255, 255, 0.66);
-  --frost-solid: #f5f5f5; /* reduced-transparency / no backdrop-filter fallback */
+  --frost-fill: rgba(255, 255, 255, 0.4);
+  --frost-sheen: rgba(255, 255, 255, 0.6);
+  --frost-fill-hover: rgba(255, 255, 255, 0.56);
+  --frost-solid: #f6f6f7;
   --frost-border: rgba(255, 255, 255, 0.7);
-  --frost-rim: rgba(255, 255, 255, 0.95); /* lit top-left corner of the edge ring */
-  --frost-rim-dim: rgba(0, 0, 0, 0.06);
-  --frost-blur: blur(14px) saturate(170%);
+  --frost-rim: rgba(255, 255, 255, 1);
+  --frost-rim-dim: rgba(15, 23, 42, 0.06);
+  --frost-blur: blur(24px) saturate(180%);
   --frost-shadow:
-    0 8px 28px rgba(30, 41, 59, 0.08), 0 1px 2px rgba(30, 41, 59, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 44px -14px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.03);
   --frost-shadow-hover:
-    0 16px 40px rgba(30, 41, 59, 0.13), 0 2px 4px rgba(30, 41, 59, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 26px 56px -16px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(15, 23, 42, 0.03);
 
-  /* ambient backdrop behind the glass */
-  --backdrop-a: rgba(99, 102, 241, 0.3);
-  --backdrop-b: rgba(20, 184, 166, 0.24);
-  --backdrop-c: rgba(244, 114, 182, 0.2);
-  --backdrop-dot: rgba(23, 23, 23, 0.09);
+  --backdrop-a: rgba(99, 102, 241, 0.34);
+  --backdrop-b: rgba(20, 184, 166, 0.26);
+  --backdrop-c: rgba(236, 72, 153, 0.2);
 
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --radius: 6px;
-  --radius-sm: 6px;
+  --radius: 16px;
+  --radius-sm: 8px;
   --maxw: 880px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #171717;
-    --bg-elevated: #171717;
+    --bg: #0e0e11;
+    --bg-elevated: #0e0e11;
     --bg-card: transparent;
     --border: #262626;
 
@@ -75,30 +74,30 @@
 
     --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 
-    --frost-fill: rgba(30, 30, 34, 0.48);
-    --frost-fill-hover: rgba(40, 40, 46, 0.58);
-    --frost-solid: #202024;
-    --frost-border: rgba(255, 255, 255, 0.1);
-    --frost-rim: rgba(255, 255, 255, 0.32);
-    --frost-rim-dim: rgba(255, 255, 255, 0.03);
-    --frost-blur: blur(14px) saturate(150%);
+    --frost-fill: rgba(30, 30, 38, 0.36);
+    --frost-sheen: rgba(255, 255, 255, 0.07);
+    --frost-fill-hover: rgba(40, 40, 50, 0.46);
+    --frost-solid: #1b1b21;
+    --frost-border: rgba(255, 255, 255, 0.11);
+    --frost-rim: rgba(255, 255, 255, 0.5);
+    --frost-rim-dim: rgba(255, 255, 255, 0.04);
+    --frost-blur: blur(24px) saturate(160%);
     --frost-shadow:
-      0 10px 32px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 54px -14px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
     --frost-shadow-hover:
-      0 18px 44px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      0 1px 2px rgba(0, 0, 0, 0.3), 0 30px 64px -16px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 
-    --backdrop-a: rgba(99, 102, 241, 0.2);
-    --backdrop-b: rgba(20, 184, 166, 0.13);
-    --backdrop-c: rgba(236, 72, 153, 0.1);
-    --backdrop-dot: rgba(255, 255, 255, 0.07);
+    --backdrop-a: rgba(99, 102, 241, 0.3);
+    --backdrop-b: rgba(20, 184, 166, 0.18);
+    --backdrop-c: rgba(236, 72, 153, 0.14);
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #171717;
-  --bg-elevated: #171717;
+  --bg: #0e0e11;
+  --bg-elevated: #0e0e11;
   --bg-card: transparent;
   --border: #262626;
 
@@ -114,22 +113,22 @@
 
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 
-  --frost-fill: rgba(30, 30, 34, 0.48);
-  --frost-fill-hover: rgba(40, 40, 46, 0.58);
-  --frost-solid: #202024;
-  --frost-border: rgba(255, 255, 255, 0.1);
-  --frost-rim: rgba(255, 255, 255, 0.32);
-  --frost-rim-dim: rgba(255, 255, 255, 0.03);
-  --frost-blur: blur(14px) saturate(150%);
+  --frost-fill: rgba(30, 30, 38, 0.36);
+  --frost-sheen: rgba(255, 255, 255, 0.07);
+  --frost-fill-hover: rgba(40, 40, 50, 0.46);
+  --frost-solid: #1b1b21;
+  --frost-border: rgba(255, 255, 255, 0.11);
+  --frost-rim: rgba(255, 255, 255, 0.5);
+  --frost-rim-dim: rgba(255, 255, 255, 0.04);
+  --frost-blur: blur(24px) saturate(160%);
   --frost-shadow:
-    0 10px 32px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 54px -14px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
   --frost-shadow-hover:
-    0 18px 44px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 30px 64px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 
-  --backdrop-a: rgba(99, 102, 241, 0.2);
-  --backdrop-b: rgba(20, 184, 166, 0.13);
-  --backdrop-c: rgba(236, 72, 153, 0.1);
-  --backdrop-dot: rgba(255, 255, 255, 0.07);
+  --backdrop-a: rgba(99, 102, 241, 0.3);
+  --backdrop-b: rgba(20, 184, 166, 0.18);
+  --backdrop-c: rgba(236, 72, 153, 0.14);
 }

@@ -47,7 +47,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="experiencia" aria-labelledby="experiencia-title">
         <div class="sec-head">
-          <span class="sec-num">{t.experience.num}</span>
           <h2 id="experiencia-title">{t.experience.title}</h2>
         </div>
         <Timeline items={experience} lang={lang} />
@@ -55,7 +54,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="proyectos" aria-labelledby="proyectos-title">
         <div class="sec-head">
-          <span class="sec-num">{t.projects.num}</span>
           <h2 id="proyectos-title">{t.projects.title}</h2>
         </div>
         <p class="sec-sub">{t.projects.sub}</p>
@@ -66,7 +64,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="stack" aria-labelledby="stack-title">
         <div class="sec-head">
-          <span class="sec-num">{t.stack.num}</span>
           <h2 id="stack-title">{t.stack.title}</h2>
         </div>
         <SkillPanel lang={lang} />
@@ -74,16 +71,15 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="faq" aria-labelledby="faq-title">
         <div class="sec-head">
-          <span class="sec-num">{t.faq.num}</span>
           <h2 id="faq-title">{t.faq.title}</h2>
         </div>
         <p class="sec-sub">{t.faq.sub}</p>
         <div class="faq-list">
           {
-            t.faq.items.map((item, i) => (
+            t.faq.items.map((item) => (
               <Glass as="article" class="faq-item reveal">
-                <h3><span class="faq-q">Q{String(i + 1).padStart(2, '0')}</span>{item.question}</h3>
-                <p><span class="faq-a">A</span>{item.answer}</p>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
               </Glass>
             ))
           }
@@ -127,13 +123,14 @@ const altHref = lang === 'es' ? '/en' : '/es';
     outline: 2px solid var(--glass);
     outline-offset: 3px;
   }
-  .btn-primary {
-    background: var(--glass-soft);
-    color: var(--glass);
-    border-color: color-mix(in oklch, var(--glass) 35%, transparent);
+  /* the one solid button on a page of glass: clear hierarchy, no tint */
+  .btn.glass.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: transparent;
   }
-  .btn-primary:hover {
-    border-color: var(--glass);
+  .btn.glass.btn-primary:hover {
+    background: color-mix(in srgb, var(--text) 86%, var(--bg));
   }
   .btn-ghost {
     color: var(--text);

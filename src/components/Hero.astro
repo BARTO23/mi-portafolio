@@ -14,14 +14,13 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
 
 <section class="hero" aria-label={t.hero.role}>
   <Glass class="term">
-    <div class="term-bar"><span></span><span></span><span></span></div>
-    <div class="term-line"><span class="prompt">{promptUser}</span><span class="path">:~$</span> {t.hero.terminalCmd}</div>
+        <div class="term-line"><span class="prompt">{promptUser}</span><span class="path">:~$</span> {t.hero.terminalCmd}</div>
     <div class="term-line" id="typed-out" data-typed={t.hero.typed}></div>
   </Glass>
 
   <div class="hero-main">
     <div class="hero-text">
-      <h1>{t.hero.name} <span class="accent">{t.hero.nameAccent}</span></h1>
+      <h1>{t.hero.name} {t.hero.nameAccent}</h1>
       <p class="role" set:html={t.hero.role} />
       <p class="lede" set:html={t.hero.lede} />
     </div>
@@ -76,44 +75,14 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     font-family: var(--font-mono);
     font-size: 14px;
     animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .term-bar {
-    display: flex;
-    gap: 7px;
-    margin-bottom: 16px;
-  }
-  .term-bar span {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-  }
-  .term-bar span:nth-child(1) {
-    background: #ff6159;
-  }
-  .term-bar span:nth-child(2) {
-    background: #ffbd2e;
-  }
-  .term-bar span:nth-child(3) {
-    background: #28c941;
-    animation: pulse-dot 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(40, 201, 65, 0.5);
-    }
-    50% {
-      box-shadow: 0 0 0 4px rgba(40, 201, 65, 0);
-    }
-  }
-  .term-line {
+  }  .term-line {
     color: var(--text-muted);
   }
   .term-line .prompt {
-    color: var(--green);
+    color: var(--text);
   }
   .term-line .path {
-    color: var(--glass);
+    color: var(--text-dim);
   }
   :global(.caret) {
     display: inline-block;
@@ -151,32 +120,22 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     }
   }
   h1 {
-    font-family: var(--font-mono);
-    font-size: clamp(32px, 6vw, 54px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-family: var(--font-sans);
+    font-size: clamp(36px, 6.4vw, 60px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
     margin: 28px 0 12px;
     color: var(--text);
     animation: hero-in 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  h1 .accent {
-    background: linear-gradient(100deg, var(--glass) 20%, var(--spark) 80%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
   .role {
-    font-family: var(--font-mono);
-    font-size: 14.5px;
-    color: var(--text-muted);
-    font-weight: 600;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: -0.01em;
     margin-bottom: 20px;
     animation: hero-in 0.6s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .role::before {
-    content: '> ';
-    color: var(--green);
   }
   .lede {
     max-width: 600px;
@@ -214,8 +173,14 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     outline: 2px solid var(--glass);
     outline-offset: 3px;
   }
-  .btn-primary {
-    color: var(--glass);
+  /* the one solid button on a page of glass: clear hierarchy, no tint */
+  .btn.glass.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: transparent;
+  }
+  .btn.glass.btn-primary:hover {
+    background: color-mix(in srgb, var(--text) 86%, var(--bg));
   }
   .btn-ghost {
     color: var(--text);

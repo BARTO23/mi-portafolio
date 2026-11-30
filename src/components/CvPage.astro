@@ -143,12 +143,11 @@ const jsonLd = {
     margin-bottom: 20px;
   }
   .cv-header h1 {
-    font-family: var(--font-mono);
-    font-size: clamp(24px, 4vw, 32px);
-    background: linear-gradient(100deg, var(--text) 55%, var(--glass) 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+    font-family: var(--font-sans);
+    font-size: clamp(28px, 4.4vw, 40px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    color: var(--text);
     margin-bottom: 6px;
   }
   .cv-header .role {
@@ -165,8 +164,10 @@ const jsonLd = {
     padding: 24px 0;
   }
   section h2 {
-    font-family: var(--font-mono);
-    font-size: 17px;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
     color: var(--text);
     margin-bottom: 16px;
   }
@@ -193,10 +194,10 @@ const jsonLd = {
   .cv-project-list a:hover {
     text-decoration: underline;
   }
-  .btn-primary {
-    background: var(--glass-soft);
-    color: var(--glass);
-    border: 1px solid color-mix(in oklch, var(--glass) 35%, transparent);
+  .btn.glass.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: transparent;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 14px;

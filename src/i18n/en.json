@@ -13,12 +13,12 @@
   },
   "hero": {
     "terminalCmd": "whoami",
-    "typed": "Systems Engineer — I build pipelines, APIs, and interfaces.",
+    "typed": "Systems Engineer. I build pipelines, APIs, and interfaces.",
     "name": "Juan Pablo Tobar",
     "nameAccent": "Muñoz",
-    "role": "Full Stack &amp; Data Engineer — Medellín, Colombia",
+    "role": "Full Stack &amp; Data Engineer in Medellín, Colombia",
     "lede": "A Systems Engineer who builds <b>end to end</b>: data pipelines that process real information, <b>generative AI</b> agents that solve concrete problems, and interfaces people actually use. When there's no project assigned, I build one.",
-    "ctaGithub": "→ github.com/BARTO23",
+    "ctaGithub": "GitHub",
     "ctaEmail": "Get in touch",
     "ctaLinkedin": "LinkedIn"
   },
@@ -26,8 +26,8 @@
     "num": "02",
     "title": "Projects",
     "sub": "Things I built on my own initiative, not because someone asked.",
-    "linkText": "View repository →",
-    "viewDetail": "View detail →"
+    "linkText": "Repository",
+    "viewDetail": "Details"
   },
   "experience": {
     "num": "01",

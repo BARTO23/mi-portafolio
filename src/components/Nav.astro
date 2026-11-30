@@ -21,7 +21,7 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
 
 <nav class="glass">
   <div class="wrap">
-    <a href={home} class="brand"><span class="dot"></span> barto</a>
+    <a href={home} class="brand">barto</a>
     <ul class="navlinks">
       <li><a href={experienceHref}>{t.nav.experience}</a></li>
       <li><a href={projectsHref}>{t.nav.projects}</a></li>
@@ -47,7 +47,6 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     border-radius: 0;
     border: none;
     border-bottom: 1px solid var(--frost-border);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
   }
   /* a full-bleed bar has no corner to light; keep only the bottom hairline */
   nav.glass::before {
@@ -66,22 +65,16 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     gap: 16px;
   }
   .brand {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
+    font-family: var(--font-sans);
+    font-weight: 650;
+    font-size: 16px;
+    letter-spacing: -0.03em;
     color: var(--text);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-  }
-  .brand .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
   }
   .navlinks {
     display: flex;
@@ -113,7 +106,7 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     flex-shrink: 0;
   }
   .lang-switch.glass {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 12.5px;
     font-weight: 600;
     color: var(--text-muted);

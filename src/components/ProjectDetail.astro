@@ -62,7 +62,7 @@ function detailHref(slug: string) {
           )}
           {data.demoUrl && (
             <a class="card-link" href={data.demoUrl} target="_blank" rel="noopener">
-              {lang === 'es' ? 'Ver demo →' : 'View demo →'}
+              {lang === 'es' ? 'Ver demo' : 'View demo'}
             </a>
           )}
         </div>
@@ -128,10 +128,8 @@ function detailHref(slug: string) {
     font-family: var(--font-mono);
     font-weight: 700;
     font-size: clamp(22px, 3.4vw, 30px);
-    background: linear-gradient(100deg, var(--text) 55%, var(--glass) 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+    color: var(--text);
+    letter-spacing: -0.02em;
   }
   .card-badge {
     font-family: var(--font-mono);
@@ -140,7 +138,7 @@ function detailHref(slug: string) {
     background: var(--spark-soft);
     border: 1px solid var(--border);
     padding: 3px 8px;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     white-space: nowrap;
   }
   .card-desc {
@@ -166,7 +164,7 @@ function detailHref(slug: string) {
     background: var(--spark-soft);
     border: 1px solid var(--border);
     padding: 3px 9px;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
   }
   .card-links {
     display: flex;
@@ -185,9 +183,10 @@ function detailHref(slug: string) {
   }
 
   .other-projects h2 {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
     color: var(--text);
     margin-bottom: 18px;
   }

@@ -3,8 +3,8 @@
   "slug": "chat-ia-realtime",
   "order": 4,
   "badge": {
-    "es": "🥈 Hackathon",
-    "en": "🥈 Hackathon"
+    "es": "Hackathon",
+    "en": "Hackathon"
   },
   "description": {
     "es": "2do puesto — Hackathon Urabá (Standard Connection S.A.S.). Modernización de un frontend corporativo (UI/UX) e implementación de un chat en tiempo real para optimizar el soporte al cliente.",
