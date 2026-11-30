@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titleHome": "Juan Pablo Tobar — Ingeniero de Sistemas | Data & Full Stack Engineer",
-    "descriptionHome": "Juan Pablo Tobar (barto) — Ingeniero de Sistemas en Medellín, Colombia, especializado en pipelines de datos con Python/PySpark/Airflow, APIs full stack y agentes de IA generativa (RAG, Vertex AI)."
+    "titleHome": "Juan Pablo Tobar — Software Engineer",
+    "descriptionHome": "Juan Pablo Tobar (barto), Software Engineer en Medellín, Colombia. Convierto problemas reales en software que funciona: integraciones con datos y APIs, agentes de IA generativa (RAG, Vertex AI) y aplicaciones web, de punta a punta."
   },
   "nav": {
     "projects": "Proyectos",
@@ -13,11 +13,11 @@
   },
   "hero": {
     "terminalCmd": "whoami",
-    "typed": "Ingeniero de Sistemas. Construyo pipelines, APIs e interfaces.",
+    "typed": "Software Engineer. Convierto problemas reales en software que funciona.",
     "name": "Juan Pablo Tobar",
     "nameAccent": "Muñoz",
-    "role": "Full Stack &amp; Data Engineer en Medellín, Colombia",
-    "lede": "Ingeniero de Sistemas que construye <b>de punta a punta</b>: pipelines de datos que procesan información real, agentes con <b>IA generativa</b> que resuelven problemas concretos, e interfaces que la gente realmente usa. Cuando no hay un proyecto asignado, construyo uno.",
+    "role": "Software Engineer en Medellín, Colombia",
+    "lede": "Me meto en el problema, entiendo qué necesita quien lo tiene y construyo la solución <b>de punta a punta</b>: la conecto con sus datos y sistemas, integro <b>IA generativa</b> donde aporta y entrego interfaces que se usan de verdad. Cuando no hay un proyecto asignado, construyo uno.",
     "ctaGithub": "GitHub",
     "ctaEmail": "Escribirme",
     "ctaLinkedin": "LinkedIn"
@@ -37,20 +37,20 @@
     "title": "Lo que hago",
     "capabilities": {
       "data": {
-        "title": "Pipelines de datos",
-        "text": "Llevo los datos de punta a punta: los consumo desde APIs, los limpio y transformo, y los cargo en la nube listos para que equipos y aplicaciones los usen."
+        "title": "Integración con datos y sistemas",
+        "text": "Conecto la solución con lo que ya existe: consumo APIs, limpio y transformo la información y la dejo en la nube lista para usarse."
       },
       "ai": {
-        "title": "Agentes con IA generativa",
-        "text": "Construyo agentes RAG que responden preguntas en lenguaje natural sobre documentos reales, con contexto en vez de abrir archivo por archivo."
+        "title": "IA generativa aplicada",
+        "text": "Llevo la IA a flujos reales: agentes RAG que responden preguntas sobre los documentos de un equipo, con contexto en vez de abrir archivo por archivo."
       },
       "web": {
-        "title": "Aplicaciones web",
-        "text": "Interfaces que la gente realmente usa y las APIs que las conectan con los datos."
+        "title": "Producto de punta a punta",
+        "text": "Interfaces que la gente realmente usa y las APIs que las sostienen, del primer prototipo a algo que funciona."
       },
       "team": {
         "title": "Cómo trabajo",
-        "text": "En equipo, bajo Scrum, con Git y revisión de código, y entornos reproducibles con Docker."
+        "text": "Cerca de quien tiene el problema y rápido bajo presión: dos segundos puestos en hackathons con empresas reales. En equipo, con Scrum, Git y revisión de código."
       }
     }
   },
@@ -61,11 +61,11 @@
     "items": [
       {
         "question": "¿Qué tipo de rol buscas?",
-        "answer": "Data Engineering o Full Stack, en remoto o en Medellín. Donde mejor encajo es en equipos que necesitan llevar los datos de punta a punta: desde la ingesta hasta la interfaz que los usa."
+        "answer": "Software Engineering, en remoto o en Medellín. Donde mejor encajo es cerca del problema: entendiendo qué necesita quien lo usa, conectando sus datos y sistemas, y llevando la solución hasta que funciona en sus manos."
       },
       {
-        "question": "¿Con qué herramientas trabajas en datos?",
-        "answer": "Python, PySpark y Apache Airflow para pipelines ETL, con carga a almacenamiento en la nube como Amazon S3."
+        "question": "¿Cómo conectas una solución con los datos que ya existen?",
+        "answer": "Con pipelines en Python, PySpark y Apache Airflow que consumen APIs, limpian la información y la cargan en la nube, como Amazon S3, lista para la aplicación."
       },
       {
         "question": "¿Qué has hecho con IA generativa?",
@@ -83,7 +83,7 @@
   },
   "contact": {
     "title": "¿Construimos algo?",
-    "sub": "Abierto a roles de Data Engineering o Full Stack, remoto o en Medellín. Respondo rápido.",
+    "sub": "Abierto a roles de Software Engineering, en remoto o en Medellín. Respondo rápido.",
     "email": "juanpablococtm@gmail.com"
   },
   "footer": "construido con Python, café y demasiadas pestañas abiertas",

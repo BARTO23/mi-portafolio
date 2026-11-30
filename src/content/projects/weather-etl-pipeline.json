@@ -3,8 +3,8 @@
   "slug": "weather-etl-pipeline",
   "order": 2,
   "badge": {
-    "es": "Data Eng",
-    "en": "Data Eng"
+    "es": "Datos",
+    "en": "Data"
   },
   "description": {
     "es": "Pipeline ETL end-to-end: consume datos meteorológicos de una API pública, los limpia y transforma con Python, los carga en Amazon S3 y los expone en un dashboard interactivo construido en Next.js.",

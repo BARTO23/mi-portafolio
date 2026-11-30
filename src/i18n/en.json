@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titleHome": "Juan Pablo Tobar — Systems Engineer | Data & Full Stack Engineer",
-    "descriptionHome": "Juan Pablo Tobar (barto) — Systems Engineer in Medellín, Colombia, specialized in data pipelines with Python/PySpark/Airflow, full stack APIs, and generative AI agents (RAG, Vertex AI)."
+    "titleHome": "Juan Pablo Tobar — Software Engineer",
+    "descriptionHome": "Juan Pablo Tobar (barto), Software Engineer in Medellín, Colombia. I turn real problems into working software: integrations with data and APIs, generative AI agents (RAG, Vertex AI), and web applications, end to end."
   },
   "nav": {
     "projects": "Projects",
@@ -13,11 +13,11 @@
   },
   "hero": {
     "terminalCmd": "whoami",
-    "typed": "Systems Engineer. I build pipelines, APIs, and interfaces.",
+    "typed": "Software Engineer. I turn real problems into working software.",
     "name": "Juan Pablo Tobar",
     "nameAccent": "Muñoz",
-    "role": "Full Stack &amp; Data Engineer in Medellín, Colombia",
-    "lede": "A Systems Engineer who builds <b>end to end</b>: data pipelines that process real information, <b>generative AI</b> agents that solve concrete problems, and interfaces people actually use. When there's no project assigned, I build one.",
+    "role": "Software Engineer in Medellín, Colombia",
+    "lede": "I get into the problem, understand what the people who have it need, and build the solution <b>end to end</b>: I connect it to their data and systems, bring in <b>generative AI</b> where it helps, and ship interfaces people actually use. When there's no project assigned, I build one.",
     "ctaGithub": "GitHub",
     "ctaEmail": "Get in touch",
     "ctaLinkedin": "LinkedIn"
@@ -37,20 +37,20 @@
     "title": "What I do",
     "capabilities": {
       "data": {
-        "title": "Data pipelines",
-        "text": "I carry data end to end: pulling it from APIs, cleaning and transforming it, and loading it into the cloud ready for teams and applications."
+        "title": "Integrating with data and systems",
+        "text": "I connect the solution to what already exists: pulling from APIs, cleaning and transforming the information, and leaving it in the cloud ready to use."
       },
       "ai": {
-        "title": "Generative AI agents",
-        "text": "I build RAG agents that answer natural-language questions about real documents, with context instead of opening file after file."
+        "title": "Applied generative AI",
+        "text": "I bring AI into real workflows: RAG agents that answer questions about a team's documents, with context instead of opening file after file."
       },
       "web": {
-        "title": "Web applications",
-        "text": "Interfaces people actually use, and the APIs that connect them to the data."
+        "title": "End-to-end product",
+        "text": "Interfaces people actually use and the APIs behind them, from first prototype to something that works."
       },
       "team": {
         "title": "How I work",
-        "text": "On teams, with Scrum, Git and code review, and reproducible environments with Docker."
+        "text": "Close to whoever has the problem, and fast under pressure: two second places at hackathons with real companies. On teams, with Scrum, Git and code review."
       }
     }
   },
@@ -61,11 +61,11 @@
     "items": [
       {
         "question": "What kind of role are you looking for?",
-        "answer": "Data Engineering or Full Stack, remote or in Medellín. I fit best on teams that need data carried end to end: from ingestion to the interface that uses it."
+        "answer": "Software Engineering, remote or in Medellín. I fit best close to the problem: understanding what the people using it need, connecting their data and systems, and carrying the solution until it works in their hands."
       },
       {
-        "question": "What do you use for data work?",
-        "answer": "Python, PySpark, and Apache Airflow for ETL pipelines, loading into cloud storage like Amazon S3."
+        "question": "How do you connect a solution to existing data?",
+        "answer": "With pipelines in Python, PySpark, and Apache Airflow that pull from APIs, clean the information, and load it into the cloud, such as Amazon S3, ready for the application."
       },
       {
         "question": "What have you built with generative AI?",
@@ -83,7 +83,7 @@
   },
   "contact": {
     "title": "Let's build something?",
-    "sub": "Open to Data Engineering or Full Stack roles, remote or in Medellín. I respond quickly.",
+    "sub": "Open to Software Engineering roles, remote or in Medellín. I respond quickly.",
     "email": "juanpablococtm@gmail.com"
   },
   "footer": "built with Python, coffee, and too many open tabs",
