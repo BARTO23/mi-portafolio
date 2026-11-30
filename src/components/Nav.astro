@@ -46,9 +46,12 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     z-index: 50;
     border-radius: 0;
     border: none;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-    box-shadow: none;
+    border-bottom: 1px solid var(--frost-border);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  }
+  /* a full-bleed bar has no corner to light; keep only the bottom hairline */
+  nav.glass::before {
+    display: none;
   }
   .wrap {
     max-width: var(--maxw);
@@ -117,7 +120,7 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     text-decoration: none;
     border-radius: 999px;
     padding: 6px 10px;
-    transition: color 0.15s, transform 0.15s;
+    transition: color 0.15s, background 0.3s ease, transform 0.15s;
   }
   .lang-switch.glass:hover {
     color: var(--text);

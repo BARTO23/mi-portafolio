@@ -1,16 +1,119 @@
 /*
-  Flat card surface (formerly a 5-layer liquid-glass material — replaced
-  per user request to match pheralb.dev's minimal, border-only aesthetic).
-  No backdrop-filter, no gradient mesh, no specular highlight: a 1px border,
-  a near-transparent fill, and a barely-there shadow.
+  Frosted glass material. Every surface that wants to read as glass uses the
+  single .glass class (via <Glass> or directly); its look is driven entirely
+  by the --frost-* tokens in tokens.css, so light/dark/fallbacks live there.
+
+  Four ingredients, all required for it to read as glass:
+    1. frost        backdrop-filter blur + saturate
+    2. translucency alpha fill (--frost-fill)
+    3. edge         hairline border + masked ::before ring lit top-left
+    4. depth        layered drop shadow + inset top highlight / bottom shade
+  plus a faint ::after grain to dither banding under the blur.
+
+  Invariants:
+    - Glass inside glass never re-blurs (".glass .glass" below): nested
+      backdrop-filter is quadratic cost and visually pointless.
+    - The blur radius is never animated; hover only moves cheap properties.
+    - Something busy always sits behind: .page-backdrop in BaseLayout.
 */
 
 .glass {
   position: relative;
+  isolation: isolate;
   border-radius: var(--radius);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+  background: var(--frost-fill);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  border: 1px solid var(--frost-border);
+  box-shadow: var(--frost-shadow);
+}
+
+/* specular edge: a 1px ring brighter at the top-left, fading to the bottom-right */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--frost-rim) 0%,
+    transparent 38%,
+    transparent 62%,
+    var(--frost-rim-dim) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* anti-banding grain, painted under the content (isolation keeps it inside) */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* nested glass (chips/buttons inside a panel): keep the look, drop the blur */
+.glass .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 0 var(--frost-border);
+}
+.glass .glass::after {
+  display: none;
+}
+
+/* ---------- interactive glass: lean into the light ---------- */
+.glass {
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a.glass:hover,
+button.glass:hover,
+.glass.card:hover,
+a.glass:focus-visible,
+button.glass:focus-visible {
+  background: var(--frost-fill-hover);
+  box-shadow: var(--frost-shadow-hover);
+}
+
+/* ---------- page backdrop: what the glass frosts ---------- */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 34vmax at 8% 6%, var(--backdrop-a), transparent 70%),
+    radial-gradient(36vmax 30vmax at 96% 30%, var(--backdrop-b), transparent 70%),
+    radial-gradient(42vmax 32vmax at 30% 100%, var(--backdrop-c), transparent 70%),
+    var(--bg);
+}
+/* dot grid gives the blur fine detail to soften — a smooth gradient alone
+   looks identical blurred or not */
+.page-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--backdrop-dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 /* ---------- scroll-driven entrance ---------- */
@@ -35,10 +138,41 @@
   }
 }
 
-/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
-   Flat borders already read well at default contrast; bump them further
-   and drop the barely-visible shadow, which does nothing for legibility. */
+/* ---------- fallbacks ---------- */
+
+/* no backdrop-filter support: an opaque-enough fill keeps text legible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--frost-solid);
+  }
+}
+
+/* user asked for less transparency: solid panels, no grain, no tint behind */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--frost-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass::after,
+  .page-backdrop::after {
+    display: none;
+  }
+  .page-backdrop {
+    background: var(--bg);
+  }
+}
+
+/* prefers-contrast: more (glass-adaptive.ts): solid fill, strong border */
 :root.high-contrast .glass {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border-color: var(--text-dim);
   box-shadow: none;
+}
+:root.high-contrast .glass::before,
+:root.high-contrast .glass::after,
+:root.high-contrast .page-backdrop {
+  display: none;
 }

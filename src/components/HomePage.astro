@@ -95,9 +95,9 @@ const altHref = lang === 'es' ? '/en' : '/es';
           <h2 id="contacto-title">{t.contact.title}</h2>
           <p>{t.contact.sub}</p>
           <div class="contact-links">
-            <a class="btn btn-primary" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
-            <a class="btn btn-ghost" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn glass btn-primary" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+            <a class="btn glass btn-ghost" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn glass btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </Glass>
       </section>
@@ -118,8 +118,7 @@ const altHref = lang === 'es' ? '/en' : '/es';
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-    border: 1px solid var(--border);
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.3s ease;
   }
   .btn:hover {
     transform: translateY(-2px);
@@ -140,6 +139,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
     color: var(--text);
   }
   .btn-ghost:hover {
-    border-color: var(--text-dim);
+    border-color: var(--frost-rim);
   }
 </style>
