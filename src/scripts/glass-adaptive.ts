@@ -1,7 +1,5 @@
-// prefers-contrast: more → .high-contrast, see glass.css ":root.high-contrast".
-// (This used to also handle Battery Status API battery-saver mode to cut the
-// cost of an expensive backdrop-filter chain — removed along with the glass
-// material itself; flat bordered cards have no such cost to economize on.)
+// prefers-contrast: more → .high-contrast, see glass.css ":root.high-contrast"
+// (solid panels, no blur, strong borders).
 
 const contrastQuery = matchMedia('(prefers-contrast: more)');
 

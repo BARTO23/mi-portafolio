@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Glass from './Glass.astro';
+import TechList from './TechList.astro';
 import Footer from './Footer.astro';
 import Seo from './Seo.astro';
 import JsonLd from './JsonLd.astro';
@@ -47,13 +48,11 @@ function detailHref(slug: string) {
       <Glass as="article" class="detail-panel reveal">
         <div class="card-top">
           <span class="card-title">{data.title}</span>
-          <span class="card-badge">{data.badge[lang]}</span>
+          <span class="glass-chip">{data.badge[lang]}</span>
         </div>
         <p class="card-desc">{data.description[lang]}</p>
         {data.result && <p class="card-result">{data.result[lang]}</p>}
-        <div class="tags">
-          {data.tags.map((tag) => <span class="tag">{tag}</span>)}
-        </div>
+        <TechList items={data.tags} class="tags" />
         <div class="card-links">
           {data.repoUrl && (
             <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
@@ -62,7 +61,7 @@ function detailHref(slug: string) {
           )}
           {data.demoUrl && (
             <a class="card-link" href={data.demoUrl} target="_blank" rel="noopener">
-              {lang === 'es' ? 'Ver demo →' : 'View demo →'}
+              {lang === 'es' ? 'Ver demo' : 'View demo'}
             </a>
           )}
         </div>
@@ -70,16 +69,18 @@ function detailHref(slug: string) {
 
       <section class="other-projects" aria-labelledby="other-projects-title">
         <h2 id="other-projects-title">{lang === 'es' ? 'Otros proyectos' : 'Other projects'}</h2>
-        <div class="other-grid">
-          {
-            otherProjects.map((p) => (
-              <Glass as="a" href={detailHref(p.data.slug)} class="other-card reveal">
-                <span class="other-title">{p.data.title}</span>
-                <span class="other-badge">{p.data.badge[lang]}</span>
-              </Glass>
-            ))
-          }
-        </div>
+        <Glass class="other-panel">
+          <div class="other-grid">
+            {
+              otherProjects.map((p) => (
+                <a href={detailHref(p.data.slug)} class="other-card glass-card reveal">
+                  <span class="other-title">{p.data.title}</span>
+                  <span class="other-badge">{p.data.badge[lang]}</span>
+                </a>
+              ))
+            }
+          </div>
+        </Glass>
       </section>
     </div>
     <Footer lang={lang} />
@@ -113,7 +114,7 @@ function detailHref(slug: string) {
     transform: translateX(-2px);
   }
   .detail-panel {
-    padding: 36px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -128,20 +129,8 @@ function detailHref(slug: string) {
     font-family: var(--font-mono);
     font-weight: 700;
     font-size: clamp(22px, 3.4vw, 30px);
-    background: linear-gradient(100deg, var(--text) 55%, var(--glass) 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-  .card-badge {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    border-radius: var(--radius);
-    white-space: nowrap;
+    color: var(--text);
+    letter-spacing: -0.02em;
   }
   .card-desc {
     color: var(--text-muted);
@@ -154,19 +143,9 @@ function detailHref(slug: string) {
     font-weight: 600;
     font-family: var(--font-mono);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: var(--radius);
+  .card :global(.tags),
+  .detail-panel :global(.tags) {
+    margin-top: 2px;
   }
   .card-links {
     display: flex;
@@ -185,11 +164,15 @@ function detailHref(slug: string) {
   }
 
   .other-projects h2 {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
     color: var(--text);
     margin-bottom: 18px;
+  }
+  .other-panel {
+    padding: 12px;
   }
   .other-grid {
     display: grid;
@@ -200,12 +183,8 @@ function detailHref(slug: string) {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 16px 18px;
+    padding: 18px 20px;
     text-decoration: none;
-    transition: transform 0.18s ease;
-  }
-  .other-card:hover {
-    transform: translateY(-3px);
   }
   .other-title {
     font-family: var(--font-mono);

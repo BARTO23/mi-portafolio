@@ -21,7 +21,7 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
 
 <nav class="glass">
   <div class="wrap">
-    <a href={home} class="brand"><span class="dot"></span> barto</a>
+    <a href={home} class="brand">barto</a>
     <ul class="navlinks">
       <li><a href={experienceHref}>{t.nav.experience}</a></li>
       <li><a href={projectsHref}>{t.nav.projects}</a></li>
@@ -31,7 +31,7 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
       <li><a href={cvHref}>{t.nav.cv}</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="lang-switch glass" href={altHref} hreflang={lang === 'es' ? 'en' : 'es'}>
+      <a class="lang-switch" href={altHref} hreflang={lang === 'es' ? 'en' : 'es'}>
         {lang === 'es' ? 'EN' : 'ES'}
       </a>
       <ThemeToggle labelLight={t.theme.light} labelDark={t.theme.dark} />
@@ -44,11 +44,10 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     position: sticky;
     top: 0;
     z-index: 50;
+    /* sticky header: lighter tint, same blur, hairline instead of bevel */
     border-radius: 0;
-    border: none;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-    box-shadow: none;
+    background: var(--g-header);
+    box-shadow: 0 1px 0 var(--g-hairline);
   }
   .wrap {
     max-width: var(--maxw);
@@ -63,22 +62,16 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     gap: 16px;
   }
   .brand {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 15px;
+    font-family: var(--font-sans);
+    font-weight: 650;
+    font-size: 16px;
+    letter-spacing: -0.03em;
     color: var(--text);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-  }
-  .brand .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
   }
   .navlinks {
     display: flex;
@@ -109,19 +102,28 @@ const cvHref = lang === 'es' ? '/es/cv' : '/en/cv';
     gap: 10px;
     flex-shrink: 0;
   }
-  .lang-switch.glass {
-    font-family: var(--font-mono);
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    background: var(--btn-secondary-bg);
+    font-family: var(--font-sans);
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    border-radius: 999px;
-    padding: 6px 10px;
-    transition: color 0.15s, transform 0.15s;
-  }
-  .lang-switch.glass:hover {
     color: var(--text);
-    transform: translateY(-1px);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .lang-switch:hover {
+    background: var(--btn-secondary-hover);
+  }
+  .lang-switch:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
   }
   @media (max-width: 680px) {
     .navlinks {

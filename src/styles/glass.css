@@ -1,16 +1,99 @@
 /*
-  Flat card surface (formerly a 5-layer liquid-glass material — replaced
-  per user request to match pheralb.dev's minimal, border-only aesthetic).
-  No backdrop-filter, no gradient mesh, no specular highlight: a 1px border,
-  a near-transparent fill, and a barely-there shadow.
+  Frosted glass on a flat UI. Layers, outermost first:
+
+    html          neutral vignette (tonal variation for the glass to show)
+    body::before  fine grain, smoothed by the panels' blur → "frosted"
+    .glass        top-level panel: translucent, blurred, bevelled   r 32
+    .glass-card   nested card: a touch lighter, NO blur              r 22
+    .glass-group  holds loose rows: lighter fill, NO blur            r 22
+    .glass-row    a row in a group: unboxed, fill on hover only      r 16
+    .glass-chip   neutral label                                      pill
+
+  Invariants:
+    - Only top-level panels blur. Anything inside a .glass never does
+      (".glass .glass" below), so nested blur can't be reintroduced.
+    - Panel fill stays 26–44% white: the vignette must show through, so
+      panels near the screen edge look darker than central ones.
+    - Body is transparent; the backdrop lives on <html>. An opaque body
+      would paint over the z-index:-1 grain and hide the vignette.
 */
 
+/* ---------- 1. backdrop ---------- */
+html {
+  background: var(--page-bg);
+}
+html body {
+  background: transparent;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. top-level panel ---------- */
 .glass {
   position: relative;
-  border-radius: var(--radius);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+  border-radius: var(--r-panel);
+  background: var(--g-panel);
+  box-shadow: var(--g-bevel);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+
+/* safety net: glass nested in glass never re-blurs */
+.glass .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- 3. nested layers (no blur, ever) ---------- */
+.glass-card {
+  position: relative;
+  border-radius: var(--r-card);
+  background: var(--g-card);
+  box-shadow: var(--g-card-edge);
+  transition:
+    background 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a.glass-card:hover,
+.glass-card.is-interactive:hover {
+  background: var(--g-card-hover);
+  transform: translateY(-2px);
+}
+
+.glass-group {
+  border-radius: var(--r-card);
+  background: var(--g-group);
+  box-shadow: var(--g-card-edge);
+  padding: 6px;
+}
+.glass-row {
+  border-radius: var(--r-row);
+  transition: background 0.2s ease;
+}
+.glass-row:hover {
+  background: var(--g-row-hover);
+}
+
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  background: var(--g-chip);
+  box-shadow: var(--g-chip-edge);
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 /* ---------- scroll-driven entrance ---------- */
@@ -35,10 +118,45 @@
   }
 }
 
-/* ---------- prefers-contrast: more (glass-adaptive.ts) ----------
-   Flat borders already read well at default contrast; bump them further
-   and drop the barely-visible shadow, which does nothing for legibility. */
-:root.high-contrast .glass {
-  border-color: var(--text-dim);
-  box-shadow: none;
+/* ---------- 5. fallbacks ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --g-panel: rgba(255, 255, 255, 0.86);
+    --g-card: rgba(255, 255, 255, 0.92);
+  }
+  :root[data-theme='dark'] {
+    --g-panel: rgba(30, 30, 33, 0.9);
+    --g-card: rgba(44, 44, 48, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --g-panel: rgba(255, 255, 255, 0.92);
+    --g-card: #ffffff;
+    --g-group: rgba(255, 255, 255, 0.9);
+    --g-header: rgba(240, 240, 239, 0.96);
+  }
+  :root[data-theme='dark'] {
+    --g-panel: rgba(30, 30, 33, 0.96);
+    --g-card: #2a2a2e;
+    --g-group: rgba(42, 42, 46, 0.95);
+    --g-header: rgba(24, 24, 26, 0.97);
+  }
+  body::before {
+    display: none;
+  }
+}
+
+/* prefers-contrast: more (glass-adaptive.ts): opaque surfaces, real borders */
+:root.high-contrast .glass,
+:root.high-contrast .glass-card,
+:root.high-contrast .glass-group {
+  background: var(--btn-primary-fg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 0 0 1px var(--text-dim);
+}
+:root.high-contrast body::before {
+  display: none;
 }

@@ -1,5 +1,6 @@
 ---
 import Glass from './Glass.astro';
+import DonutMath from './DonutMath.astro';
 import type { Locale } from '../i18n/ui';
 import { getUI } from '../i18n/ui';
 
@@ -13,18 +14,22 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
 
 <section class="hero" aria-label={t.hero.role}>
   <Glass class="term">
-    <div class="term-bar"><span></span><span></span><span></span></div>
-    <div class="term-line"><span class="prompt">{promptUser}</span><span class="path">:~$</span> {t.hero.terminalCmd}</div>
+        <div class="term-line"><span class="prompt">{promptUser}</span><span class="path">:~$</span> {t.hero.terminalCmd}</div>
     <div class="term-line" id="typed-out" data-typed={t.hero.typed}></div>
   </Glass>
 
-  <h1>{t.hero.name} <span class="accent">{t.hero.nameAccent}</span></h1>
-  <p class="role" set:html={t.hero.role} />
-  <p class="lede" set:html={t.hero.lede} />
+  <div class="hero-main">
+    <div class="hero-text">
+      <h1>{t.hero.name} {t.hero.nameAccent}</h1>
+      <p class="role" set:html={t.hero.role} />
+      <p class="lede" set:html={t.hero.lede} />
+    </div>
+    <DonutMath class="hero-donut" />
+  </div>
   <div class="cta-row">
-    <a class="btn glass btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
-    <a class="btn glass btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
-    <a class="btn glass btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
+    <a class="btn btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
+    <a class="btn btn-secondary" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
+    <a class="btn btn-secondary" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
   </div>
 </section>
 
@@ -66,48 +71,19 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     }
   }
   .term {
-    padding: 22px 26px 26px;
+    border-radius: 26px;
+    padding: 22px 28px;
     font-family: var(--font-mono);
     font-size: 14px;
     animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .term-bar {
-    display: flex;
-    gap: 7px;
-    margin-bottom: 16px;
-  }
-  .term-bar span {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-  }
-  .term-bar span:nth-child(1) {
-    background: #ff6159;
-  }
-  .term-bar span:nth-child(2) {
-    background: #ffbd2e;
-  }
-  .term-bar span:nth-child(3) {
-    background: #28c941;
-    animation: pulse-dot 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(40, 201, 65, 0.5);
-    }
-    50% {
-      box-shadow: 0 0 0 4px rgba(40, 201, 65, 0);
-    }
-  }
-  .term-line {
+  }  .term-line {
     color: var(--text-muted);
   }
   .term-line .prompt {
-    color: var(--green);
+    color: var(--text);
   }
   .term-line .path {
-    color: var(--glass);
+    color: var(--text-dim);
   }
   :global(.caret) {
     display: inline-block;
@@ -122,33 +98,45 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
       opacity: 0;
     }
   }
+  .hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+  }
+  .hero-main :global(.hero-donut) {
+    --donut-size: clamp(9px, 1.25vw, 12.5px);
+    margin-top: 20px;
+    animation: hero-in 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @media (max-width: 760px) {
+    .hero-main {
+      grid-template-columns: 1fr;
+    }
+    /* on phones the donut sits above the name, centred */
+    .hero-main :global(.hero-donut) {
+      --donut-size: clamp(7px, 2.6vw, 11px);
+      order: -1;
+      margin: 24px 0 0;
+    }
+  }
   h1 {
-    font-family: var(--font-mono);
-    font-size: clamp(32px, 6vw, 54px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-family: var(--font-sans);
+    font-size: clamp(36px, 6.4vw, 60px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
     margin: 28px 0 12px;
     color: var(--text);
     animation: hero-in 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  h1 .accent {
-    background: linear-gradient(100deg, var(--glass) 20%, var(--spark) 80%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
   .role {
-    font-family: var(--font-mono);
-    font-size: 14.5px;
-    color: var(--text-muted);
-    font-weight: 600;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: -0.01em;
     margin-bottom: 20px;
     animation: hero-in 0.6s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .role::before {
-    content: '> ';
-    color: var(--green);
   }
   .lede {
     max-width: 600px;
@@ -167,30 +155,5 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     flex-wrap: wrap;
     gap: 12px;
     animation: hero-in 0.6s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .btn.glass {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 11px 20px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn.glass:hover {
-    transform: translateY(-2px);
-  }
-  .btn.glass:focus-visible {
-    outline: 2px solid var(--glass);
-    outline-offset: 3px;
-  }
-  .btn-primary {
-    color: var(--glass);
-  }
-  .btn-ghost {
-    color: var(--text);
   }
 </style>

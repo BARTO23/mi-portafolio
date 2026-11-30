@@ -1,0 +1,109 @@
+---
+// Decorative spinning ASCII torus. Server renders a first frame so the box is
+// filled (and sized) before any JS runs; the client script takes over.
+import { donutFrame } from '../lib/donut';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const initial = donutFrame(1, 0.6);
+---
+
+<div class:list={['donut', className]} aria-hidden="true">
+  <pre class="donut-pre" data-donut>{initial}</pre>
+</div>
+
+<script>
+  import { donutFrame } from '../lib/donut';
+
+  const FRAME_MS = 1000 / 30; // 30 fps is plenty for ASCII and halves the CPU cost
+
+  // Everything a mounted donut owns, torn down before ClientRouter swaps the
+  // page, so a detached <pre> can never be re-animated by a stale listener.
+  let cleanup: (() => void) | null = null;
+
+  function mount(pre: HTMLElement) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const ac = new AbortController();
+    let A = 1;
+    let B = 0.6;
+    let raf = 0;
+    let last = 0;
+    let visible = true;
+
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (now - last < FRAME_MS) return;
+      last = now;
+      A += 0.04;
+      B += 0.02;
+      pre.textContent = donutFrame(A, B);
+    };
+    const start = () => {
+      if (!raf && visible && !document.hidden && !reduced.matches) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // only spin while on screen and the tab is visible
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      visible ? start() : stop();
+    });
+    io.observe(pre);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()), {
+      signal: ac.signal,
+    });
+    reduced.addEventListener('change', () => (reduced.matches ? stop() : start()), {
+      signal: ac.signal,
+    });
+    start();
+
+    return () => {
+      stop();
+      io.disconnect();
+      ac.abort();
+    };
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    const pre = document.querySelector<HTMLElement>('[data-donut]');
+    cleanup = pre ? mount(pre) : null;
+  });
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>
+
+<style>
+  .donut {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  /* soft accent glow behind the torus */
+  .donut::before {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--g-glow), transparent);
+    filter: blur(24px);
+    z-index: -1;
+  }
+  .donut-pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--donut-size, 12px);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+    user-select: none;
+    color: var(--text-muted);
+  }
+</style>

@@ -13,12 +13,12 @@ export const person = {
     countryName: { es: 'Colombia', en: 'Colombia' },
   },
   role: {
-    es: 'Ingeniero de Sistemas — Full Stack & Data Engineer',
-    en: 'Systems Engineer — Full Stack & Data Engineer',
+    es: 'Software Engineer',
+    en: 'Software Engineer',
   },
   jobTitle: {
-    es: 'Ingeniero de Sistemas',
-    en: 'Systems Engineer',
+    es: 'Software Engineer',
+    en: 'Software Engineer',
   },
   knowsAbout: [
     'Python',

@@ -1,24 +1,24 @@
 {
   "meta": {
-    "titleHome": "Juan Pablo Tobar — Systems Engineer | Data & Full Stack Engineer",
-    "descriptionHome": "Juan Pablo Tobar (barto) — Systems Engineer in Medellín, Colombia, specialized in data pipelines with Python/PySpark/Airflow, full stack APIs, and generative AI agents (RAG, Vertex AI)."
+    "titleHome": "Juan Pablo Tobar — Software Engineer",
+    "descriptionHome": "Juan Pablo Tobar (barto), Software Engineer in Medellín, Colombia. I turn real problems into working software: integrations with data and APIs, generative AI agents (RAG, Vertex AI), and web applications, end to end."
   },
   "nav": {
     "projects": "Projects",
     "experience": "Experience",
-    "stack": "Stack",
+    "stack": "What I do",
     "faq": "FAQ",
     "contact": "Contact",
     "cv": "CV"
   },
   "hero": {
     "terminalCmd": "whoami",
-    "typed": "Systems Engineer — I build pipelines, APIs, and interfaces.",
+    "typed": "Software Engineer. I turn real problems into working software.",
     "name": "Juan Pablo Tobar",
     "nameAccent": "Muñoz",
-    "role": "Full Stack &amp; Data Engineer — Medellín, Colombia",
-    "lede": "A Systems Engineer who builds <b>end to end</b>: data pipelines that process real information, <b>generative AI</b> agents that solve concrete problems, and interfaces people actually use. When there's no project assigned, I build one.",
-    "ctaGithub": "→ github.com/BARTO23",
+    "role": "Software Engineer in Medellín, Colombia",
+    "lede": "I get into the problem, understand what the people who have it need, and build the solution <b>end to end</b>: I connect it to their data and systems, bring in <b>generative AI</b> where it helps, and ship interfaces people actually use. When there's no project assigned, I build one.",
+    "ctaGithub": "GitHub",
     "ctaEmail": "Get in touch",
     "ctaLinkedin": "LinkedIn"
   },
@@ -26,54 +26,67 @@
     "num": "02",
     "title": "Projects",
     "sub": "Things I built on my own initiative, not because someone asked.",
-    "linkText": "View repository →",
-    "viewDetail": "View detail →"
+    "linkText": "Repository",
+    "viewDetail": "Details"
   },
   "experience": {
     "num": "01",
     "title": "Experience"
   },
   "stack": {
-    "num": "03",
-    "title": "Stack",
-    "groups": {
-      "languages": "LANGUAGES",
-      "frontend": "FRONTEND",
-      "backend": "BACKEND",
-      "data": "DATA &amp; CLOUD",
-      "databases": "DATABASES",
-      "tools": "TOOLS"
+    "title": "What I do",
+    "capabilities": {
+      "data": {
+        "title": "Integrating with data and systems",
+        "text": "I connect the solution to what already exists: pulling from APIs, cleaning and transforming the information, and leaving it in the cloud ready to use."
+      },
+      "ai": {
+        "title": "Applied generative AI",
+        "text": "I bring AI into real workflows: RAG agents that answer questions about a team's documents, with context instead of opening file after file."
+      },
+      "web": {
+        "title": "End-to-end product",
+        "text": "Interfaces people actually use and the APIs behind them, from first prototype to something that works."
+      },
+      "team": {
+        "title": "How I work",
+        "text": "Close to whoever has the problem, and fast under pressure: two second places at hackathons with real companies. On teams, with Scrum, Git and code review."
+      }
     }
   },
   "faq": {
     "num": "04",
     "title": "Frequently asked questions",
-    "sub": "What people (and AI assistants) tend to ask.",
+    "sub": "What people usually ask me.",
     "items": [
       {
-        "question": "What does a data engineer in Medellín do?",
-        "answer": "Juan Pablo Tobar is a Systems Engineer in Medellín, Colombia, who designs ETL pipelines with Python, PySpark, and Airflow, loading and transforming data so teams and applications can consume it reliably."
+        "question": "What kind of role are you looking for?",
+        "answer": "Software Engineering, remote or in Medellín. I fit best close to the problem: understanding what the people using it need, connecting their data and systems, and carrying the solution until it works in their hands."
       },
       {
-        "question": "Who builds ETL pipelines with Python and Airflow in Colombia?",
-        "answer": "Juan Pablo Tobar (barto), a Systems Engineer in Medellín, Colombia, builds end-to-end ETL pipelines with Python, PySpark, and Apache Airflow, from ingestion to loading into cloud storage like Amazon S3."
+        "question": "How do you connect a solution to existing data?",
+        "answer": "With pipelines in Python, PySpark, and Apache Airflow that pull from APIs, clean the information, and load it into the cloud, such as Amazon S3, ready for the application."
       },
       {
-        "question": "Are there full stack engineers with RAG and Vertex AI experience in Medellín?",
-        "answer": "Yes: Juan Pablo Tobar is a Full Stack & Data Engineer in Medellín, Colombia, with experience building RAG agents on Google Vertex AI and ADK, plus React/Next.js interfaces and FastAPI backends."
+        "question": "What have you built with generative AI?",
+        "answer": "RAG agents on Google Vertex AI and ADK, such as one that answers natural-language questions about documents in Google Drive."
       },
       {
-        "question": "How do I contact Juan Pablo Tobar about a Data Engineering or Full Stack role?",
-        "answer": "Juan Pablo Tobar, a Systems Engineer in Medellín, Colombia, is open to remote roles or roles in Medellín. Reach him at juanpablococtm@gmail.com or see his work at github.com/BARTO23."
+        "question": "And web development?",
+        "answer": "Interfaces in React and Next.js, and APIs in FastAPI and Flask that connect data to applications."
+      },
+      {
+        "question": "How do I reach you?",
+        "answer": "By email at juanpablococtm@gmail.com. My code is on github.com/BARTO23."
       }
     ]
   },
   "contact": {
     "title": "Let's build something?",
-    "sub": "Open to Data Engineering or Full Stack roles, remote or in Medellín. I respond quickly.",
+    "sub": "Open to Software Engineering roles, remote or in Medellín. I respond quickly.",
     "email": "juanpablococtm@gmail.com"
   },
-  "footer": "built with Python, coffee, and too many open tabs",
+  "footer": "built with Claude, coffee, and too many open tabs",
   "theme": {
     "light": "Switch to light theme",
     "dark": "Switch to dark theme"

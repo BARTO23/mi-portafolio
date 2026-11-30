@@ -1,74 +1,149 @@
 /*
-  Flat, monochrome design system — modeled on pheralb.dev: neutral-900 bg,
-  neutral-800 1px borders, Geist Sans/Mono, no glass/blur/gradient material.
-  Light is the default :root palette; dark overrides via prefers-color-scheme
-  and via [data-theme] for the manual toggle.
+  Monochrome design system (Geist Sans/Mono) with a frosted-glass material
+  that reads as glass on a flat UI, without a photo behind it:
+    - a neutral vignette + fine grain on <html> (glass.css)
+    - translucent top-level panels (--g-panel) blurred over it
+    - a bevel (--g-bevel): white rim, crisp top edge, inner glow,
+      dark hairline, long soft shadow
+    - nested cards a touch lighter (--g-card), never blurred
+  Shadows are tinted with ink #0D1016, never pure black, never coloured.
+
+  Light is the default; dark overrides via prefers-color-scheme and via
+  [data-theme] for the manual toggle (keep both dark blocks in sync).
 */
 
 :root {
-  /* surfaces */
-  --bg: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-card: transparent;
-  --border: #e5e5e5;
+  /* text — secondary text stays >= #66676A on the vignette */
+  --text: #111214;
+  --text-muted: #4a4b4f;
+  --text-dim: #66676a;
 
-  /* text */
-  --text: #171717;
-  --text-muted: #525252;
-  --text-dim: #a3a3a3;
+  /* restrained accents: a highlight cue, not a brand colour */
+  --glass: #3a3b3f;
+  --glass-soft: rgba(13, 16, 22, 0.06);
+  --green: #15803d;
+  --border: rgba(13, 16, 22, 0.08);
 
-  /* accents — kept restrained, not saturated: a highlight cue, not a brand color */
-  --glass: #404040;
-  --glass-soft: rgba(64, 64, 64, 0.08);
-  --spark: #525252;
-  --spark-soft: rgba(64, 64, 64, 0.06);
-  --green: #16a34a;
+  /* page: vignette on <html> (see glass.css) */
+  --page-bg: radial-gradient(80% 72% at 50% 40%, #f5f5f4 0%, #e6e6e5 42%, #c6c6c5 76%, #a8a8a7 100%) fixed #d0d0cf;
+  --grain-opacity: 0.09;
 
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  /* glass */
+  --g-blur: blur(32px) saturate(1.15);
+  --g-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.26) 100%);
+  --g-bevel:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 28px rgba(255, 255, 255, 0.38),
+    0 0 0 0.5px rgba(13, 16, 22, 0.1),
+    0 34px 70px -34px rgba(13, 16, 22, 0.42),
+    0 3px 12px -6px rgba(13, 16, 22, 0.12);
+  --g-card: rgba(255, 255, 255, 0.5);
+  --g-card-hover: rgba(255, 255, 255, 0.62);
+  --g-card-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(13, 16, 22, 0.05),
+    0 6px 18px -10px rgba(13, 16, 22, 0.16);
+  --g-group: rgba(255, 255, 255, 0.42);
+  --g-row-hover: rgba(255, 255, 255, 0.62);
+  --g-chip: rgba(255, 255, 255, 0.62);
+  --g-chip-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(13, 16, 22, 0.1);
+  --g-header: rgba(240, 240, 239, 0.42);
+  --g-hairline: rgba(13, 16, 22, 0.08);
+  --g-glow: rgba(255, 255, 255, 0.6);
+
+  /* controls */
+  --btn-primary-bg: #0b0b0c;
+  --btn-primary-fg: #ffffff;
+  --btn-secondary-bg: rgba(13, 16, 22, 0.06);
+  --btn-secondary-hover: rgba(13, 16, 22, 0.1);
+
+  /* radii nest: panel → card/group → row → pill */
+  --r-panel: 32px;
+  --r-card: 22px;
+  --r-row: 16px;
+  --r-pill: 999px;
 
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --radius: 6px;
-  --radius-sm: 6px;
   --maxw: 880px;
 }
 
+/* Dark: the same construction at night. The spec defines light only, so
+   these are equivalent values (vignette to near-black, low-alpha white
+   panels, the bevel dimmed). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #171717;
-    --bg-elevated: #171717;
-    --bg-card: transparent;
-    --border: #262626;
-
-    --text: #ffffff;
-    --text-muted: #d1d5db;
-    --text-dim: #a1a1aa;
-
-    --glass: #d4d4d4;
-    --glass-soft: rgba(255, 255, 255, 0.06);
-    --spark: #d4d4d4;
-    --spark-soft: rgba(38, 38, 38, 0.6);
+    --text: #f4f4f5;
+    --text-muted: #c9cacd;
+    --text-dim: #9a9ba0;
+    --glass: #d4d4d8;
+    --glass-soft: rgba(255, 255, 255, 0.08);
     --green: #4ade80;
-
-    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --border: rgba(255, 255, 255, 0.08);
+    --page-bg: radial-gradient(80% 72% at 50% 40%, #2c2d30 0%, #1d1e20 42%, #111113 76%, #08080a 100%) fixed #151517;
+    --grain-opacity: 0.14;
+    --g-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+    --g-bevel:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 28px rgba(255, 255, 255, 0.035),
+      0 0 0 0.5px rgba(0, 0, 0, 0.6),
+      0 34px 70px -34px rgba(0, 0, 0, 0.85),
+      0 3px 12px -6px rgba(0, 0, 0, 0.5);
+    --g-card: rgba(255, 255, 255, 0.06);
+    --g-card-hover: rgba(255, 255, 255, 0.09);
+    --g-card-edge:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 0 1px rgba(0, 0, 0, 0.3),
+      0 6px 18px -10px rgba(0, 0, 0, 0.5);
+    --g-group: rgba(255, 255, 255, 0.05);
+    --g-row-hover: rgba(255, 255, 255, 0.07);
+    --g-chip: rgba(255, 255, 255, 0.08);
+    --g-chip-edge: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+    --g-header: rgba(24, 24, 26, 0.42);
+    --g-hairline: rgba(255, 255, 255, 0.07);
+    --g-glow: rgba(255, 255, 255, 0.06);
+    --btn-primary-bg: #f4f4f5;
+    --btn-primary-fg: #0b0b0c;
+    --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+    --btn-secondary-hover: rgba(255, 255, 255, 0.13);
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #171717;
-  --bg-elevated: #171717;
-  --bg-card: transparent;
-  --border: #262626;
-
-  --text: #ffffff;
-  --text-muted: #d1d5db;
-  --text-dim: #a1a1aa;
-
-  --glass: #d4d4d4;
-  --glass-soft: rgba(255, 255, 255, 0.06);
-  --spark: #d4d4d4;
-  --spark-soft: rgba(38, 38, 38, 0.6);
+  --text: #f4f4f5;
+  --text-muted: #c9cacd;
+  --text-dim: #9a9ba0;
+  --glass: #d4d4d8;
+  --glass-soft: rgba(255, 255, 255, 0.08);
   --green: #4ade80;
-
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --border: rgba(255, 255, 255, 0.08);
+  --page-bg: radial-gradient(80% 72% at 50% 40%, #2c2d30 0%, #1d1e20 42%, #111113 76%, #08080a 100%) fixed #151517;
+  --grain-opacity: 0.14;
+  --g-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --g-bevel:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 28px rgba(255, 255, 255, 0.035),
+    0 0 0 0.5px rgba(0, 0, 0, 0.6),
+    0 34px 70px -34px rgba(0, 0, 0, 0.85),
+    0 3px 12px -6px rgba(0, 0, 0, 0.5);
+  --g-card: rgba(255, 255, 255, 0.06);
+  --g-card-hover: rgba(255, 255, 255, 0.09);
+  --g-card-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 6px 18px -10px rgba(0, 0, 0, 0.5);
+  --g-group: rgba(255, 255, 255, 0.05);
+  --g-row-hover: rgba(255, 255, 255, 0.07);
+  --g-chip: rgba(255, 255, 255, 0.08);
+  --g-chip-edge: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+  --g-header: rgba(24, 24, 26, 0.42);
+  --g-hairline: rgba(255, 255, 255, 0.07);
+  --g-glow: rgba(255, 255, 255, 0.06);
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-fg: #0b0b0c;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.13);
 }

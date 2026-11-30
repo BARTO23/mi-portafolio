@@ -47,7 +47,6 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="experiencia" aria-labelledby="experiencia-title">
         <div class="sec-head">
-          <span class="sec-num">{t.experience.num}</span>
           <h2 id="experiencia-title">{t.experience.title}</h2>
         </div>
         <Timeline items={experience} lang={lang} />
@@ -55,18 +54,18 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="proyectos" aria-labelledby="proyectos-title">
         <div class="sec-head">
-          <span class="sec-num">{t.projects.num}</span>
           <h2 id="proyectos-title">{t.projects.title}</h2>
         </div>
         <p class="sec-sub">{t.projects.sub}</p>
-        <div class="grid">
-          {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
-        </div>
+        <Glass class="projects-panel">
+          <div class="grid">
+            {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+          </div>
+        </Glass>
       </section>
 
       <section id="stack" aria-labelledby="stack-title">
         <div class="sec-head">
-          <span class="sec-num">{t.stack.num}</span>
           <h2 id="stack-title">{t.stack.title}</h2>
         </div>
         <SkillPanel lang={lang} />
@@ -74,20 +73,21 @@ const altHref = lang === 'es' ? '/en' : '/es';
 
       <section id="faq" aria-labelledby="faq-title">
         <div class="sec-head">
-          <span class="sec-num">{t.faq.num}</span>
           <h2 id="faq-title">{t.faq.title}</h2>
         </div>
         <p class="sec-sub">{t.faq.sub}</p>
-        <div class="faq-list">
-          {
-            t.faq.items.map((item, i) => (
-              <Glass as="article" class="faq-item reveal">
-                <h3><span class="faq-q">Q{String(i + 1).padStart(2, '0')}</span>{item.question}</h3>
-                <p><span class="faq-a">A</span>{item.answer}</p>
-              </Glass>
-            ))
-          }
-        </div>
+        <Glass class="faq-panel">
+          <div class="glass-group faq-list">
+            {
+              t.faq.items.map((item) => (
+                <article class="glass-row faq-item">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </article>
+              ))
+            }
+          </div>
+        </Glass>
       </section>
 
       <section id="contacto" aria-labelledby="contacto-title">
@@ -96,8 +96,8 @@ const altHref = lang === 'es' ? '/en' : '/es';
           <p>{t.contact.sub}</p>
           <div class="contact-links">
             <a class="btn btn-primary" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
-            <a class="btn btn-ghost" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </Glass>
       </section>
@@ -107,39 +107,3 @@ const altHref = lang === 'es' ? '/en' : '/es';
   </main>
 </BaseLayout>
 
-<style>
-  .btn {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 11px 20px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-    border: 1px solid var(--border);
-  }
-  .btn:hover {
-    transform: translateY(-2px);
-  }
-  .btn:focus-visible {
-    outline: 2px solid var(--glass);
-    outline-offset: 3px;
-  }
-  .btn-primary {
-    background: var(--glass-soft);
-    color: var(--glass);
-    border-color: color-mix(in oklch, var(--glass) 35%, transparent);
-  }
-  .btn-primary:hover {
-    border-color: var(--glass);
-  }
-  .btn-ghost {
-    color: var(--text);
-  }
-  .btn-ghost:hover {
-    border-color: var(--text-dim);
-  }
-</style>
