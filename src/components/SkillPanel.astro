@@ -20,7 +20,7 @@ const t = getUI(lang);
       capabilities.map(({ id, tech }) => {
         const copy = t.stack.capabilities[id];
         return (
-          <article class="cap">
+          <article class="cap glass-card">
             <h3>{copy.title}</h3>
             <p>{copy.text}</p>
             <TechList items={tech} class="cap-tech" />
@@ -33,23 +33,18 @@ const t = getUI(lang);
 
 <style>
   .skill-panel {
-    padding: 8px 30px;
+    padding: 12px;
   }
   .caps {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
+    gap: 12px;
   }
   .cap {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 26px 0;
-    border-top: 1px solid var(--frost-border);
-  }
-  /* first row has no divider above it */
-  .cap:nth-child(-n + 2) {
-    border-top: none;
+    padding: 24px 26px;
   }
   .cap h3 {
     font-size: 17px;
@@ -69,13 +64,14 @@ const t = getUI(lang);
   }
   @media (max-width: 680px) {
     .skill-panel {
-      padding: 4px 22px;
+      padding: 10px;
     }
     .caps {
       grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
-    .cap:nth-child(2) {
-      border-top: 1px solid var(--frost-border);
+    .cap {
+      padding: 22px;
     }
   }
 </style>

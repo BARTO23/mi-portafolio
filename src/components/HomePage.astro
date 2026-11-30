@@ -57,9 +57,11 @@ const altHref = lang === 'es' ? '/en' : '/es';
           <h2 id="proyectos-title">{t.projects.title}</h2>
         </div>
         <p class="sec-sub">{t.projects.sub}</p>
-        <div class="grid">
-          {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
-        </div>
+        <Glass class="projects-panel">
+          <div class="grid">
+            {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+          </div>
+        </Glass>
       </section>
 
       <section id="stack" aria-labelledby="stack-title">
@@ -74,16 +76,18 @@ const altHref = lang === 'es' ? '/en' : '/es';
           <h2 id="faq-title">{t.faq.title}</h2>
         </div>
         <p class="sec-sub">{t.faq.sub}</p>
-        <div class="faq-list">
-          {
-            t.faq.items.map((item) => (
-              <Glass as="article" class="faq-item reveal">
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </Glass>
-            ))
-          }
-        </div>
+        <Glass class="faq-panel">
+          <div class="glass-group faq-list">
+            {
+              t.faq.items.map((item) => (
+                <article class="glass-row faq-item">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </article>
+              ))
+            }
+          </div>
+        </Glass>
       </section>
 
       <section id="contacto" aria-labelledby="contacto-title">
@@ -91,9 +95,9 @@ const altHref = lang === 'es' ? '/en' : '/es';
           <h2 id="contacto-title">{t.contact.title}</h2>
           <p>{t.contact.sub}</p>
           <div class="contact-links">
-            <a class="btn glass btn-primary" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
-            <a class="btn glass btn-ghost" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn glass btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-primary" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+            <a class="btn btn-secondary" href="https://github.com/BARTO23" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </Glass>
       </section>
@@ -103,39 +107,3 @@ const altHref = lang === 'es' ? '/en' : '/es';
   </main>
 </BaseLayout>
 
-<style>
-  .btn {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 11px 20px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, border-color 0.15s ease, background 0.3s ease;
-  }
-  .btn:hover {
-    transform: translateY(-2px);
-  }
-  .btn:focus-visible {
-    outline: 2px solid var(--glass);
-    outline-offset: 3px;
-  }
-  /* the one solid button on a page of glass: clear hierarchy, no tint */
-  .btn.glass.btn-primary {
-    background: var(--text);
-    color: var(--bg);
-    border-color: transparent;
-  }
-  .btn.glass.btn-primary:hover {
-    background: color-mix(in srgb, var(--text) 86%, var(--bg));
-  }
-  .btn-ghost {
-    color: var(--text);
-  }
-  .btn-ghost:hover {
-    border-color: var(--frost-rim);
-  }
-</style>

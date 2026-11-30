@@ -27,9 +27,9 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     <DonutMath class="hero-donut" />
   </div>
   <div class="cta-row">
-    <a class="btn glass btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
-    <a class="btn glass btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
-    <a class="btn glass btn-ghost" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
+    <a class="btn btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
+    <a class="btn btn-secondary" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
+    <a class="btn btn-secondary" href="https://www.linkedin.com/in/juantobar/" target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
   </div>
 </section>
 
@@ -71,7 +71,8 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     }
   }
   .term {
-    padding: 22px 26px 26px;
+    border-radius: 26px;
+    padding: 22px 28px;
     font-family: var(--font-mono);
     font-size: 14px;
     animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -154,35 +155,5 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     flex-wrap: wrap;
     gap: 12px;
     animation: hero-in 0.6s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .btn.glass {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 11px 20px;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn.glass:hover {
-    transform: translateY(-2px);
-  }
-  .btn.glass:focus-visible {
-    outline: 2px solid var(--glass);
-    outline-offset: 3px;
-  }
-  /* the one solid button on a page of glass: clear hierarchy, no tint */
-  .btn.glass.btn-primary {
-    background: var(--text);
-    color: var(--bg);
-    border-color: transparent;
-  }
-  .btn.glass.btn-primary:hover {
-    background: color-mix(in srgb, var(--text) 86%, var(--bg));
-  }
-  .btn-ghost {
-    color: var(--text);
   }
 </style>

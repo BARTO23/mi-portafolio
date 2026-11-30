@@ -1,5 +1,4 @@
 ---
-import Glass from './Glass.astro';
 import TechList from './TechList.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/ui';
@@ -16,10 +15,10 @@ const t = getUI(lang);
 const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/${data.slug}`;
 ---
 
-<Glass as="article" class="card reveal">
+<article class="card glass-card is-interactive reveal">
   <div class="card-top">
     <span class="card-title">{data.title}</span>
-    <span class="card-badge">{data.badge[lang]}</span>
+    <span class="glass-chip">{data.badge[lang]}</span>
   </div>
   <p class="card-desc">{data.description[lang]}</p>
   {
@@ -36,7 +35,7 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
     )}
     <a class="card-link card-link-detail" href={detailHref}>{t.projects.viewDetail}</a>
   </div>
-</Glass>
+</article>
 
 <style>
   .card {
@@ -44,9 +43,6 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-  .card:hover {
-    transform: translateY(-3px);
   }
   .card:first-child {
     padding: 30px 32px;
@@ -74,16 +70,6 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
     font-weight: 600;
     font-size: 15.5px;
     color: var(--text);
-  }
-  .card-badge {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    white-space: nowrap;
   }
   .card-desc {
     color: var(--text-muted);

@@ -1,117 +1,99 @@
 /*
-  Frosted glass material. Every surface that wants to read as glass uses the
-  single .glass class (via <Glass> or directly); its look is driven entirely
-  by the --frost-* tokens in tokens.css, so light/dark/fallbacks live there.
+  Frosted glass on a flat UI. Layers, outermost first:
 
-  Four ingredients, all required for it to read as glass:
-    1. frost        backdrop-filter blur + saturate
-    2. translucency alpha fill (--frost-fill)
-    3. edge         hairline border + masked ::before ring lit top-left
-    4. depth        layered drop shadow + inset top highlight / bottom shade
-  plus a faint ::after grain to dither banding under the blur.
+    html          neutral vignette (tonal variation for the glass to show)
+    body::before  fine grain, smoothed by the panels' blur → "frosted"
+    .glass        top-level panel: translucent, blurred, bevelled   r 32
+    .glass-card   nested card: a touch lighter, NO blur              r 22
+    .glass-group  holds loose rows: lighter fill, NO blur            r 22
+    .glass-row    a row in a group: unboxed, fill on hover only      r 16
+    .glass-chip   neutral label                                      pill
 
   Invariants:
-    - Glass inside glass never re-blurs (".glass .glass" below): nested
-      backdrop-filter is quadratic cost and visually pointless.
-    - The blur radius is never animated; hover only moves cheap properties.
-    - Something with colour always sits behind: .page-backdrop in BaseLayout.
+    - Only top-level panels blur. Anything inside a .glass never does
+      (".glass .glass" below), so nested blur can't be reintroduced.
+    - Panel fill stays 26–44% white: the vignette must show through, so
+      panels near the screen edge look darker than central ones.
+    - Body is transparent; the backdrop lives on <html>. An opaque body
+      would paint over the z-index:-1 grain and hide the vignette.
 */
 
-.glass {
-  position: relative;
-  isolation: isolate;
-  border-radius: var(--radius);
-  /* diagonal sheen over the tint: light catching the top-left of the pane */
-  background:
-    linear-gradient(145deg, var(--frost-sheen) 0%, transparent 46%),
-    var(--frost-fill);
-  -webkit-backdrop-filter: var(--frost-blur);
-  backdrop-filter: var(--frost-blur);
-  border: 1px solid var(--frost-border);
-  box-shadow: var(--frost-shadow);
+/* ---------- 1. backdrop ---------- */
+html {
+  background: var(--page-bg);
 }
-
-/* specular edge: a 1px ring brighter at the top-left, fading to the bottom-right */
-.glass::before {
+html body {
+  background: transparent;
+  min-height: 100vh;
+}
+body::before {
   content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    var(--frost-rim) 0%,
-    color-mix(in srgb, var(--frost-rim) 25%, transparent) 30%,
-    transparent 55%,
-    var(--frost-rim-dim) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-
-/* anti-banding grain, painted under the content (isolation keeps it inside) */
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-
-/* nested glass (chips/buttons inside a panel): keep the look, drop the blur */
-.glass .glass {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: inset 0 1px 0 var(--frost-border);
-}
-.glass .glass::after {
-  display: none;
-}
-
-/* ---------- interactive glass: lean into the light ---------- */
-.glass {
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-a.glass:hover,
-button.glass:hover,
-.glass.card:hover,
-a.glass:focus-visible,
-button.glass:focus-visible {
-  background:
-    linear-gradient(145deg, var(--frost-sheen) 0%, transparent 52%),
-    var(--frost-fill-hover);
-  box-shadow: var(--frost-shadow-hover);
-}
-
-/* ---------- page backdrop: what the glass frosts ----------
-   Three large colour fields with a defined core and a long falloff: the
-   blur needs edges of colour to soften, a uniform wash looks the same
-   frosted or not. Static on purpose: animating it would force every pane
-   to re-blur on every frame. */
-.page-backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 10%, var(--backdrop-a) 0, var(--backdrop-a) 9vmax, transparent 34vmax),
-    radial-gradient(circle at 92% 38%, var(--backdrop-b) 0, var(--backdrop-b) 7vmax, transparent 30vmax),
-    radial-gradient(circle at 34% 96%, var(--backdrop-c) 0, var(--backdrop-c) 8vmax, transparent 32vmax),
-    var(--bg);
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. top-level panel ---------- */
+.glass {
+  position: relative;
+  border-radius: var(--r-panel);
+  background: var(--g-panel);
+  box-shadow: var(--g-bevel);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+
+/* safety net: glass nested in glass never re-blurs */
+.glass .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- 3. nested layers (no blur, ever) ---------- */
+.glass-card {
+  position: relative;
+  border-radius: var(--r-card);
+  background: var(--g-card);
+  box-shadow: var(--g-card-edge);
+  transition:
+    background 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a.glass-card:hover,
+.glass-card.is-interactive:hover {
+  background: var(--g-card-hover);
+  transform: translateY(-2px);
+}
+
+.glass-group {
+  border-radius: var(--r-card);
+  background: var(--g-group);
+  box-shadow: var(--g-card-edge);
+  padding: 6px;
+}
+.glass-row {
+  border-radius: var(--r-row);
+  transition: background 0.2s ease;
+}
+.glass-row:hover {
+  background: var(--g-row-hover);
+}
+
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  background: var(--g-chip);
+  box-shadow: var(--g-chip-edge);
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 /* ---------- scroll-driven entrance ---------- */
@@ -136,40 +118,45 @@ button.glass:focus-visible {
   }
 }
 
-/* ---------- fallbacks ---------- */
-
-/* no backdrop-filter support: an opaque-enough fill keeps text legible */
+/* ---------- 5. fallbacks ---------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: var(--frost-solid);
+  :root {
+    --g-panel: rgba(255, 255, 255, 0.86);
+    --g-card: rgba(255, 255, 255, 0.92);
+  }
+  :root[data-theme='dark'] {
+    --g-panel: rgba(30, 30, 33, 0.9);
+    --g-card: rgba(44, 44, 48, 0.92);
   }
 }
 
-/* user asked for less transparency: solid panels, no grain, no tint behind */
 @media (prefers-reduced-transparency: reduce) {
-  .glass {
-    background: var(--frost-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  :root {
+    --g-panel: rgba(255, 255, 255, 0.92);
+    --g-card: #ffffff;
+    --g-group: rgba(255, 255, 255, 0.9);
+    --g-header: rgba(240, 240, 239, 0.96);
   }
-  .glass::after {
+  :root[data-theme='dark'] {
+    --g-panel: rgba(30, 30, 33, 0.96);
+    --g-card: #2a2a2e;
+    --g-group: rgba(42, 42, 46, 0.95);
+    --g-header: rgba(24, 24, 26, 0.97);
+  }
+  body::before {
     display: none;
   }
-  .page-backdrop {
-    background: var(--bg);
-  }
 }
 
-/* prefers-contrast: more (glass-adaptive.ts): solid fill, strong border */
-:root.high-contrast .glass {
-  background: var(--bg);
+/* prefers-contrast: more (glass-adaptive.ts): opaque surfaces, real borders */
+:root.high-contrast .glass,
+:root.high-contrast .glass-card,
+:root.high-contrast .glass-group {
+  background: var(--btn-primary-fg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-color: var(--text-dim);
-  box-shadow: none;
+  box-shadow: 0 0 0 1px var(--text-dim);
 }
-:root.high-contrast .glass::before,
-:root.high-contrast .glass::after,
-:root.high-contrast .page-backdrop {
+:root.high-contrast body::before {
   display: none;
 }

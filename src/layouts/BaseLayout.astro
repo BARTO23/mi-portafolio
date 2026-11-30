@@ -35,7 +35,6 @@ const { lang } = Astro.props;
     <slot name="head" />
   </head>
   <body>
-    <div class="page-backdrop" aria-hidden="true"></div>
     <slot />
     <script>
       import '../scripts/glass-adaptive.ts';
@@ -63,7 +62,6 @@ const { lang } = Astro.props;
     }
   }
   body {
-    background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
     line-height: 1.6;
