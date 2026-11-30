@@ -1,5 +1,6 @@
 ---
 import Glass from './Glass.astro';
+import DonutMath from './DonutMath.astro';
 import type { Locale } from '../i18n/ui';
 import { getUI } from '../i18n/ui';
 
@@ -18,9 +19,14 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
     <div class="term-line" id="typed-out" data-typed={t.hero.typed}></div>
   </Glass>
 
-  <h1>{t.hero.name} <span class="accent">{t.hero.nameAccent}</span></h1>
-  <p class="role" set:html={t.hero.role} />
-  <p class="lede" set:html={t.hero.lede} />
+  <div class="hero-main">
+    <div class="hero-text">
+      <h1>{t.hero.name} <span class="accent">{t.hero.nameAccent}</span></h1>
+      <p class="role" set:html={t.hero.role} />
+      <p class="lede" set:html={t.hero.lede} />
+    </div>
+    <DonutMath class="hero-donut" />
+  </div>
   <div class="cta-row">
     <a class="btn glass btn-primary" href="https://github.com/BARTO23" target="_blank" rel="noopener">{t.hero.ctaGithub}</a>
     <a class="btn glass btn-ghost" href="mailto:juanpablococtm@gmail.com">{t.hero.ctaEmail}</a>
@@ -120,6 +126,28 @@ const promptUser = lang === 'es' ? 'barto@medellin' : 'barto@medellin';
   @keyframes blink {
     50% {
       opacity: 0;
+    }
+  }
+  .hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+  }
+  .hero-main :global(.hero-donut) {
+    --donut-size: clamp(9px, 1.25vw, 12.5px);
+    margin-top: 20px;
+    animation: hero-in 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @media (max-width: 760px) {
+    .hero-main {
+      grid-template-columns: 1fr;
+    }
+    /* on phones the donut sits above the name, centred */
+    .hero-main :global(.hero-donut) {
+      --donut-size: clamp(7px, 2.6vw, 11px);
+      order: -1;
+      margin: 24px 0 0;
     }
   }
   h1 {
