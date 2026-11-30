@@ -6,7 +6,7 @@
   "nav": {
     "projects": "Proyectos",
     "experience": "Experiencia",
-    "stack": "Stack",
+    "stack": "Lo que hago",
     "faq": "Preguntas",
     "contact": "Contacto",
     "cv": "CV"
@@ -34,15 +34,24 @@
     "title": "Experiencia"
   },
   "stack": {
-    "num": "03",
-    "title": "Stack",
-    "groups": {
-      "languages": "LENGUAJES",
-      "frontend": "FRONTEND",
-      "backend": "BACKEND",
-      "data": "DATOS &amp; CLOUD",
-      "databases": "BASES DE DATOS",
-      "tools": "HERRAMIENTAS"
+    "title": "Lo que hago",
+    "capabilities": {
+      "data": {
+        "title": "Pipelines de datos",
+        "text": "Llevo los datos de punta a punta: los consumo desde APIs, los limpio y transformo, y los cargo en la nube listos para que equipos y aplicaciones los usen."
+      },
+      "ai": {
+        "title": "Agentes con IA generativa",
+        "text": "Construyo agentes RAG que responden preguntas en lenguaje natural sobre documentos reales, con contexto en vez de abrir archivo por archivo."
+      },
+      "web": {
+        "title": "Aplicaciones web",
+        "text": "Interfaces que la gente realmente usa y las APIs que las conectan con los datos."
+      },
+      "team": {
+        "title": "Cómo trabajo",
+        "text": "En equipo, bajo Scrum, con Git y revisión de código, y entornos reproducibles con Docker."
+      }
     }
   },
   "faq": {

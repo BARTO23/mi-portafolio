@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from './Nav.astro';
 import Glass from './Glass.astro';
+import TechList from './TechList.astro';
 import Footer from './Footer.astro';
 import Seo from './Seo.astro';
 import JsonLd from './JsonLd.astro';
@@ -51,9 +52,7 @@ function detailHref(slug: string) {
         </div>
         <p class="card-desc">{data.description[lang]}</p>
         {data.result && <p class="card-result">{data.result[lang]}</p>}
-        <div class="tags">
-          {data.tags.map((tag) => <span class="tag">{tag}</span>)}
-        </div>
+        <TechList items={data.tags} class="tags" />
         <div class="card-links">
           {data.repoUrl && (
             <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
@@ -152,19 +151,9 @@ function detailHref(slug: string) {
     font-weight: 600;
     font-family: var(--font-mono);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: var(--radius-sm);
+  .card :global(.tags),
+  .detail-panel :global(.tags) {
+    margin-top: 2px;
   }
   .card-links {
     display: flex;

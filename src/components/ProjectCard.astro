@@ -1,5 +1,6 @@
 ---
 import Glass from './Glass.astro';
+import TechList from './TechList.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/ui';
 import { getUI } from '../i18n/ui';
@@ -26,9 +27,7 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
       <p class="card-result">{data.result[lang]}</p>
     )
   }
-  <div class="tags">
-    {data.tags.map((tag) => <span class="tag">{tag}</span>)}
-  </div>
+  <TechList items={data.tags} class="tags" />
   <div class="card-links">
     {data.repoUrl && (
       <a class="card-link" href={data.repoUrl} target="_blank" rel="noopener">
@@ -98,20 +97,9 @@ const detailHref = lang === 'es' ? `/es/proyectos/${data.slug}` : `/en/projects/
     font-weight: 600;
     font-family: var(--font-mono);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  .card :global(.tags),
+  .detail-panel :global(.tags) {
     margin-top: 2px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: var(--radius-sm);
   }
   .card-links {
     display: flex;

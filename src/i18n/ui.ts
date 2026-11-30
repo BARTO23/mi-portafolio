@@ -10,11 +10,14 @@ export function getUI(lang: Locale) {
   return dict[lang];
 }
 
-export const stackSkills = {
-  languages: ['Python', 'SQL', 'JavaScript', 'TypeScript'],
-  frontend: ['React', 'Next.js', 'Tailwind CSS'],
-  backend: ['FastAPI', 'Flask', 'Node.js', 'REST APIs'],
-  data: ['PySpark', 'Airflow', 'AWS S3', 'GCP · Vertex AI'],
-  databases: ['PostgreSQL', 'MySQL', 'MongoDB'],
-  tools: ['Git', 'Docker', 'Scrum', 'Claude Code'],
-} as const;
+/**
+ * What I do, grouped by capability rather than by tech category. Copy for
+ * each id lives in {es,en}.json under stack.capabilities.<id>; the
+ * technologies are language-neutral and each needs an icon in techIcons.ts.
+ */
+export const capabilities = [
+  { id: 'data', tech: ['Python', 'PySpark', 'Airflow', 'SQL', 'AWS S3', 'PostgreSQL', 'MySQL', 'MongoDB'] },
+  { id: 'ai', tech: ['Vertex AI', 'Google ADK', 'GCP'] },
+  { id: 'web', tech: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'FastAPI', 'Flask', 'Node.js', 'REST APIs'] },
+  { id: 'team', tech: ['Git', 'Docker', 'Scrum', 'Claude Code'] },
+] as const;

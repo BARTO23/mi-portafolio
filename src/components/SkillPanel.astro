@@ -1,6 +1,8 @@
 ---
+// "What I do": capabilities first, the technologies behind each one second.
 import Glass from './Glass.astro';
-import { stackSkills } from '../i18n/ui';
+import TechList from './TechList.astro';
+import { capabilities } from '../i18n/ui';
 import type { Locale } from '../i18n/ui';
 import { getUI } from '../i18n/ui';
 
@@ -10,85 +12,70 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getUI(lang);
-const groups: [keyof typeof stackSkills, string][] = [
-  ['languages', t.stack.groups.languages],
-  ['frontend', t.stack.groups.frontend],
-  ['backend', t.stack.groups.backend],
-  ['data', t.stack.groups.data],
-  ['databases', t.stack.groups.databases],
-  ['tools', t.stack.groups.tools],
-];
 ---
 
 <Glass class="skill-panel">
-  <div class="skill-groups">
+  <div class="caps">
     {
-      groups.map(([key, label]) => (
-        <div>
-          <div class="skill-group-label">
-            <span class="skill-group-dot" />
-            <span set:html={label} />
-          </div>
-          <div class="skill-chips">
-            {stackSkills[key].map((chip) => (
-              <span class="chip">{chip}</span>
-            ))}
-          </div>
-        </div>
-      ))
+      capabilities.map(({ id, tech }) => {
+        const copy = t.stack.capabilities[id];
+        return (
+          <article class="cap">
+            <h3>{copy.title}</h3>
+            <p>{copy.text}</p>
+            <TechList items={tech} class="cap-tech" />
+          </article>
+        );
+      })
     }
   </div>
 </Glass>
 
 <style>
   .skill-panel {
-    padding: 26px;
+    padding: 8px 30px;
   }
-  .skill-groups {
+  .caps {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+  .cap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 0;
+    border-top: 1px solid var(--frost-border);
+  }
+  /* first row has no divider above it */
+  .cap:nth-child(-n + 2) {
+    border-top: none;
+  }
+  .cap h3 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .cap p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 46ch;
+  }
+  .cap :global(.cap-tech) {
+    margin-top: auto;
+    padding-top: 6px;
   }
   @media (max-width: 680px) {
-    .skill-groups {
-      grid-template-columns: 1fr;
+    .skill-panel {
+      padding: 4px 22px;
     }
-  }
-  .skill-group-label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-dim);
-    margin-bottom: 10px;
-    letter-spacing: 0.03em;
-  }
-  .skill-group-dot {
-    width: 6px;
-    height: 6px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--text-dim);
-  }
-  .skill-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    background: var(--spark-soft);
-    border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: var(--radius-sm);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .chip:hover {
-    color: var(--text);
-    border-color: var(--text-dim);
+    .caps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cap:nth-child(2) {
+      border-top: 1px solid var(--frost-border);
+    }
   }
 </style>

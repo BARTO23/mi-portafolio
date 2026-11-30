@@ -1,0 +1,61 @@
+---
+// The one place a list of technologies is rendered: a line icon beside each
+// name, quiet on purpose — the work leads, the tools are a footnote.
+import { techIcon } from '../data/techIcons';
+
+interface Props {
+  items: readonly string[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['tech-list', className]}>
+  {
+    items.map((name) => (
+      <li class="tech">
+        <svg
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          set:html={techIcon(name)}
+        />
+        <span>{name}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+  }
+  .tech {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    /* quiet but still ≥ 4.5:1 on the glass in both themes */
+    color: color-mix(in srgb, var(--text-muted) 82%, transparent);
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .tech svg {
+    flex-shrink: 0;
+    color: var(--text-dim);
+  }
+  .tech:hover {
+    color: var(--text-muted);
+  }
+</style>
